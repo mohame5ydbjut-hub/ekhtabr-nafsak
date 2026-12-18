@@ -44,6 +44,13 @@ body{background:radial-gradient(ellipse at 88% 2%,rgba(196,99,64,.12),transparen
 #copyRoomCode{white-space:nowrap}
 button:disabled{opacity:.62;cursor:wait;filter:none;transform:none}
 @media(max-width:520px){.room-actions{gap:8px}.room-choice{padding:8px 9px;font-size:.88rem}.room-panel{padding:13px}.roomfield{min-width:100%;flex-basis:100%}.room-panel .roomrow>.btn{width:100%}.room-status-row{align-items:flex-start}.room-status-row>*{max-width:100%}}
+
+.individual-card{margin-top:26px;padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--card),var(--soft));box-shadow:var(--shadow2)}
+.individual-head{margin-bottom:16px}.individual-head h2{font-size:1.35rem;line-height:1.35;margin:7px 0 2px}.individual-head p{margin:0;color:var(--mute)}
+.room-top-data{flex:1 0 100%;min-width:100%;order:10;margin-top:3px}.room-top-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.room-roster{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:8px 2px 0}.room-roster:empty{display:none}.room-roster-label{font-size:.84rem;font-weight:800;color:var(--mute);margin-inline-end:2px}.roster-chip{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.84rem}.roster-chip.admin{border-color:var(--acc);background:var(--acc2)}.roster-chip.private{border-style:dashed}.roster-name{font-weight:800}.roster-role{font-size:.75rem;color:var(--mute)}.roster-action{font:inherit;font-size:.76rem;font-weight:700;line-height:1.3;color:var(--acc);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 7px;cursor:pointer}.roster-action:hover{background:var(--acc2);border-color:var(--acc)}
+.top .room-chapter-select{font:700 .9rem Tajawal,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;min-height:42px;max-width:180px}
+@media(max-width:520px){.individual-card{padding:14px;border-radius:18px}.room-top-meta{align-items:flex-start}.room-roster{gap:5px}.roster-chip{font-size:.8rem;padding:4px 6px}.roster-action{font-size:.72rem}.top .room-chapter-select{max-width:150px;min-height:39px}}
 </style>
 </head><body>
 <div class="wrap">
@@ -79,12 +86,12 @@ button:disabled{opacity:.62;cursor:wait;filter:none;transform:none}
       <button class="btn" id="joinRoom" type="button">انضمام</button>
     </div>
   </section>
-  <div class="roomrow room-status-row"><span id="roomStatus" class="roomstatus">غير متصل بغرفة</span><span id="roomCodeView" class="roomcode hide" aria-live="polite"></span><button class="btn alt hide" id="copyRoomCode" type="button">نسخ كود الانضمام</button></div>
+  <div class="roomrow room-status-row"><span id="roomStatus" class="roomstatus">غير متصل بغرفة</span></div>
 </div>
-<div class="tabs" id="tabs"></div>
+<section class="individual-card" aria-labelledby="individualTitle"><div class="individual-head"><span class="eyebrow">تعلّم فردي</span><h2 id="individualTitle">اختبارات الفصول</h2><p>اختر فصلًا للتدرب الفردي ومراجعة إجاباتك.</p></div><div class="tabs" id="tabs"></div></section>
 </section>
 <section id="quiz" class="hide">
-<div class="top"><button class="btn" id="back">الصفحة الرئيسية</button><div class="t" id="qt"></div><span class="tot" id="tot"></span><button class="btn" id="rst">إعادة وخلط الأسئلة</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom">إنهاء وإظهار النتائج</button></div>
+<div class="top"><button class="btn" id="back">الصفحة الرئيسية</button><div class="t" id="qt"></div><select id="chapterSelect" class="room-chapter-select hide" aria-label="اختر فصلًا من الفصول المحددة"></select><span class="tot" id="tot"></span><button class="btn" id="rst">إعادة وخلط الأسئلة</button><button class="btn hide" id="prevChapter">الفصل السابق</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom">إنهاء وإظهار النتائج</button><div class="room-top-data hide" id="roomTopData"><div class="room-top-meta"><span id="roomStatusTop" class="roomstatus">غير متصل بغرفة</span><span id="roomCodeView" class="roomcode hide" aria-live="polite"></span><button class="btn alt hide" id="copyRoomCode" type="button">نسخ كود الانضمام</button></div><div id="roomRoster" class="room-roster" aria-live="polite"></div></div></div>
 <div class="jump"><button class="btn" data-j="p1">صح وخطأ</button><button class="btn" data-j="p2">اختر من متعدد</button></div>
 <div class="shared" id="sharedBox"><div class="shared-head"><div><span class="eyebrow">ملخص مباشر</span><h3>متابعة إجابات الطلاب</h3></div><span id="roomProgress" class="room-progress">لا توجد إجابات بعد</span></div><div id="sharedAnswers"><div class="empty-shared">ستظهر هنا إجابات الطلاب وملخص تقدم كل طالب.</div></div></div>
 <div class="cols">
@@ -113,18 +120,31 @@ function loadPeer(){
 }
 let roomConfig={chapters:[0],mode:'live'}, resultsRevealed=false, chapterPos=0;
 let roomQuestionOrders={}, lockedAnswers={}, resetVersion=0;
-const roomStatus=$('roomStatus'), roomCodeView=$('roomCodeView');
-function setRoomStatus(t){if(roomStatus)roomStatus.textContent=t}
+const roomStatus=$('roomStatus'), roomStatusTop=$('roomStatusTop'), roomCodeView=$('roomCodeView');
+function setRoomStatus(t){if(roomStatus)roomStatus.textContent=t;if(roomStatusTop)roomStatusTop.textContent=t}
 function makeRoomId(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function orderFor(ch,type){return roomQuestionOrders[ch]?.[type]||null}
 function questionAt(type,k,ch=cur){const list=type==='t'?C[ch][2]:C[ch][3],order=orderFor(ch,type);return list[order?.[k]??k]}
 function answerKey(type,k){return type+k}
 function roomSnapshot(){return {type:'state',chapter:cur,students:sharedStudents,config:roomConfig,revealed:resultsRevealed,lockedAnswers,orders:roomQuestionOrders,resetVersion}}
-function sendToAll(msg){if(!isHost)return;Object.values(window.roomConnections||{}).forEach(c=>{if(c&&c.open)c.send(msg)})}
+function hiddenFromRecipient(id,recipientId){return !!sharedStudents?.[id]?.hiddenFromStudents&&id!==recipientId}
+function privacySafeMessage(msg,recipientId){
+  const out=JSON.parse(JSON.stringify(msg));
+  const redactAnswer=a=>{if(a&&hiddenFromRecipient(a.studentId,recipientId)){a.studentName='طالب مخفي';a.value=null;a.privacyHidden=true}};
+  if(out.students)Object.entries(out.students).forEach(([id,st])=>{if(hiddenFromRecipient(id,recipientId))out.students[id]={...st,name:'طالب مخفي',answers:{},hiddenFromStudents:true,nameLocked:false}});
+  if(out.lockedAnswers)Object.values(out.lockedAnswers).forEach(redactAnswer);
+  if(out.type==='answer')redactAnswer(out);
+  if(out.type==='answerRejected')redactAnswer(out.answer);
+  return out;
+}
+function sendToStudent(conn,msg){if(conn&&conn.open)conn.send(privacySafeMessage(msg,conn.peer))}
+function sendToAll(msg){if(!isHost)return;Object.values(window.roomConnections||{}).forEach(c=>sendToStudent(c,msg))}
 function showRoomCode(code){roomCodeView.textContent='كود الغرفة: '+code;roomCodeView.classList.remove('hide');$('copyRoomCode').classList.remove('hide')}
-function updateStudent(id,name){if(!sharedStudents[id])sharedStudents[id]={name:name||'طالب',answers:{}};else if(name)sharedStudents[id].name=name}
-function answerText(type,k,v,ch=cur){const q=questionAt(type,k,ch);return type==='t'?(v?'صح':'خطأ'):q[1][v]}
+function updateStudent(id,name){
+  if(!sharedStudents[id])sharedStudents[id]={name:name||'طالب',answers:{},hiddenFromStudents:false,isAdmin:!!(isHost&&id===studentId)};
+  else{const st=sharedStudents[id];if(name&&!st.nameLocked)st.name=name;if(!st.answers)st.answers={};if(st.hiddenFromStudents===undefined)st.hiddenFromStudents=false;if(isHost&&id===studentId)st.isAdmin=true}
+}function answerText(type,k,v,ch=cur){const q=questionAt(type,k,ch);return type==='t'?(v?'صح':'خطأ'):q[1][v]}
 function correctionText(type,k,ch=cur){const q=questionAt(type,k,ch);return type==='t'?(q[1]?'صح':'خطأ'+(q[2]?' — '+q[2]:'')):q[1][q[2]]}
 function answerIsCorrect(type,k,v,ch=cur){const q=questionAt(type,k,ch);return type==='t'?Number(v)===q[1]:Number(v)===q[2]}
 function clearFeedback(el){el?.querySelectorAll('.fb').forEach(x=>x.remove())}
@@ -133,6 +153,7 @@ function paintRoomAnswer(msg){
   const type=msg.answerType,k=Number(msg.question),el=$(type==='t'?'t'+k:'m'+k);if(!el)return;
   el.classList.add('answered-by-room');clearFeedback(el);
   const buttons=el.querySelectorAll('.o');buttons.forEach(x=>{x.disabled=true;x.classList.remove('r','x','selected')});
+  if(msg.privacyHidden){fin(el,true,'تمت الإجابة عن هذا السؤال؛ تم إخفاء بيانات المجيب.');return}
   const visible=roomConfig.mode==='live'||resultsRevealed;
   if(visible){
     const q=questionAt(type,k),correctIndex=type==='t'?(q[1]?0:1):q[2],chosenIndex=type==='t'?(Number(msg.value)?0:1):Number(msg.value);
@@ -156,16 +177,17 @@ function publishAnswer(type,k,v){
 }
 function receiveAnswer(msg,broadcast=true){
   if(!msg||typeof msg.chapter!=='number'||msg.chapter!==cur||!['t','m'].includes(msg.answerType))return false;
-  const k=Number(msg.question),type=msg.answerType,q=type==='t'?questionAt(type,k):questionAt(type,k);if(!Number.isInteger(k)||!q)return false;
+  const k=Number(msg.question),type=msg.answerType,q=questionAt(type,k);if(!Number.isInteger(k)||!q)return false;
   const key=answerKey(type,k),previous=lockedAnswers[key];
   if(previous){
-    if(isHost&&previous.studentId!==msg.studentId){const conn=window.roomConnections?.[msg.studentId];if(conn?.open)conn.send({type:'answerRejected',chapter:cur,answer:previous})}
+    if(isHost&&previous.studentId!==msg.studentId){const conn=window.roomConnections?.[msg.studentId];sendToStudent(conn,{type:'answerRejected',chapter:cur,answer:previous})}
     return false;
   }
-  const accepted={...msg,question:k,value:Number(msg.value)};
+  const accepted={...msg,question:k,value:msg.privacyHidden?null:Number(msg.value)};
   lockedAnswers[key]=accepted;
   updateStudent(accepted.studentId,accepted.studentName);
-  sharedStudents[accepted.studentId].answers[key]=accepted.value;
+  if(accepted.privacyHidden)sharedStudents[accepted.studentId].hiddenFromStudents=true;
+  else sharedStudents[accepted.studentId].answers[key]=accepted.value;
   renderShared();paintRoomAnswer(accepted);
   if(isHost&&broadcast)sendToAll(accepted);
   return true;
@@ -177,16 +199,49 @@ function receiveRoomState(msg){
   if(typeof msg.resetVersion==='number')resetVersion=msg.resetVersion;
   const nextChapter=typeof msg.chapter==='number'?msg.chapter:cur;
   const changedChapter=nextChapter!==cur;
+  if(nextChapter>=0){const pos=roomConfig.chapters.indexOf(nextChapter);if(pos>=0)chapterPos=pos}
   sharedStudents=msg.students||{};lockedAnswers=msg.lockedAnswers||{};
+  if(roomId)showRoomCode(roomId);
   if(nextChapter>=0&&(changedChapter||changedReset))S={};
   if(nextChapter>=0&&(changedChapter||changedReset))go(nextChapter,true);
+  if(nextChapter<0&&!isHost)setRoomStatus('تم الاتصال؛ بانتظار بدء المسؤول للفصل.');
   renderShared();syncRoomLocks();updateHostButtons();
+}
+function renderRoster(){
+  const box=$('roomRoster');if(!box)return;
+  const entries=Object.entries(sharedStudents||{});
+  if(!entries.length){box.innerHTML='';return}
+  box.innerHTML='<span class="room-roster-label">الموجودون بالغرفة:</span>'+entries.map(([id,st])=>{
+    const hidden=!!st.hiddenFromStudents,masked=hidden&&!isHost&&id!==studentId;
+    const name=masked?'طالب مخفي':(st.name||'طالب');
+    const role=st.isAdmin?' <span class="roster-role">المسؤول</span>':'';
+    const controls=isHost?`<button class="roster-action" type="button" data-room-action="rename" data-student-id="${escapeHTML(id)}">تعديل الاسم</button>${id!==studentId?`<button class="roster-action" type="button" data-room-action="hide" data-student-id="${escapeHTML(id)}">${hidden?'إظهار للطلاب':'إخفاء عن الطلاب'}</button>`:''}`:'';
+    return `<span class="roster-chip ${st.isAdmin?'admin':''} ${hidden?'private':''}"><span class="roster-name">${escapeHTML(name)}</span>${role}${hidden&&isHost?'<span class="roster-role">مخفي عن الطلاب</span>':''}${controls}</span>`;
+  }).join('');
+  box.querySelectorAll('[data-room-action="rename"]').forEach(btn=>btn.onclick=()=>renameStudent(btn.dataset.studentId));
+  box.querySelectorAll('[data-room-action="hide"]').forEach(btn=>btn.onclick=()=>toggleStudentPrivacy(btn.dataset.studentId));
+}
+function renameStudent(id){
+  if(!isHost||!sharedStudents[id])return;
+  const current=sharedStudents[id].name||'طالب',candidate=window.prompt('اكتب الاسم الجديد للمشارك:',current);
+  if(candidate===null)return;
+  const next=candidate.trim().slice(0,24);if(!next){setRoomStatus('لا يمكن ترك اسم المشارك فارغًا.');return}
+  sharedStudents[id].name=next;sharedStudents[id].nameLocked=true;
+  if(id===studentId)studentName=next;
+  Object.values(lockedAnswers||{}).forEach(answer=>{if(answer.studentId===id)answer.studentName=next});
+  renderShared();renderRoster();syncRoomLocks();sendToAll(roomSnapshot());
+}
+function toggleStudentPrivacy(id){
+  if(!isHost||id===studentId||!sharedStudents[id])return;
+  sharedStudents[id].hiddenFromStudents=!sharedStudents[id].hiddenFromStudents;
+  renderShared();renderRoster();sendToAll(roomSnapshot());
 }
 function renderShared(){
   const box=$('sharedAnswers');if(!box)return;
-  const entries=Object.entries(sharedStudents||{}),progress=$('roomProgress');
+  const entries=Object.entries(sharedStudents||{}).filter(([id,st])=>isHost||!st.hiddenFromStudents||id===studentId),progress=$('roomProgress');
   const totalAnswers=entries.reduce((n,[,st])=>n+Object.keys(st.answers||{}).length,0);
   if(progress)progress.textContent=totalAnswers?`${totalAnswers} إجابة مسجلة`:'لا توجد إجابات بعد';
+  renderRoster();
   if(!entries.length){box.innerHTML='<div class="empty-shared">ستظهر هنا إجابات الطلاب وملخص تقدم كل طالب.</div>';return}
   const reveal=roomConfig.mode==='live'||resultsRevealed;
   box.innerHTML='<div class="student-list">'+entries.map(([id,st])=>{
@@ -223,22 +278,44 @@ function setRoomConfigFromForm(){
   roomConfig={chapters:picks,mode:$('answerMode').value}; chapterPos=0; return true;
 }
 function updateHostButtons(){
-  $('nextChapter').classList.toggle('hide',!(isHost&&roomConfig.chapters.length>chapterPos+1));
+  const chapters=roomConfig.chapters||[0],picker=$('chapterSelect');
+  picker.innerHTML=chapters.map((ch,i)=>`<option value="${i}">الفصل ${N[ch]}</option>`).join('');
+  picker.value=String(Math.max(0,Math.min(chapterPos,chapters.length-1)));
+  picker.classList.toggle('hide',!(isHost&&peer&&chapters.length>1));
+  $('prevChapter').classList.toggle('hide',!(isHost&&peer&&chapterPos>0));
+  $('nextChapter').classList.toggle('hide',!(isHost&&peer&&chapters.length>chapterPos+1));
   $('finishRoom').classList.toggle('hide',!(isHost&&peer));
   $('rst').classList.toggle('hide',!!peer&&!isHost);
   $('rst').textContent=peer?'إعادة تعيين وخلط الأسئلة':'إعادة وخلط الأسئلة';
+  $('roomTopData').classList.toggle('hide',!(peer&&cur>=0));
+  renderRoster();
 }
+function leaveRoom(){
+  const wasHost=isHost,closingPeer=peer,closingHostConn=hostConn,connections=Object.values(window.roomConnections||{});
+  if(wasHost)connections.forEach(conn=>{try{if(conn.open)conn.send({type:'roomClosed'})}catch(e){}});
+  peer=null;hostConn=null;isHost=false;roomId='';studentId='';sharedStudents={};lockedAnswers={};resultsRevealed=false;window.roomConnections={};
+  if(!wasHost)try{closingHostConn?.close?.()}catch(e){}
+  connections.forEach(conn=>{try{conn.close?.()}catch(e){}});
+  try{closingPeer?.destroy?.()}catch(e){}
+  updateHostButtons();renderShared();
+}
+function handleRoomClosed(){leaveRoom();home();setRoomStatus('أغلق المسؤول الغرفة؛ يمكنك الانضمام إلى غرفة أخرى.')}
 function setupPeerEvents(){
-  peer.on('open',id=>{studentId=id;updateStudent(id,studentName);setRoomStatus(isHost?'الغرفة مفتوحة ويمكن للطلاب الانضمام.':'تم الاتصال بالغرفة.');renderShared()});
+  peer.on('open',id=>{
+    studentId=id;updateStudent(id,studentName);
+    setRoomStatus(isHost?'الغرفة مفتوحة ويمكن للطلاب الانضمام.':'تم الاتصال بالغرفة.');
+    if(isHost&&cur<0){chapterPos=0;go(roomConfig.chapters[0],true)}
+    renderShared();updateHostButtons();
+  });
   peer.on('connection',conn=>{
     if(!isHost)return;
     (window.roomConnections||(window.roomConnections={}))[conn.peer]=conn;
-    conn.on('open',()=>conn.send(roomSnapshot()));
+    conn.on('open',()=>sendToStudent(conn,roomSnapshot()));
     conn.on('data',msg=>{
-      if(msg.type==='join'){updateStudent(msg.studentId,msg.studentName);conn.send(roomSnapshot());renderShared()}
+      if(msg.type==='join'){updateStudent(msg.studentId,msg.studentName);sendToAll(roomSnapshot());renderShared()}
       if(msg.type==='answer')receiveAnswer(msg,true);
     });
-    conn.on('close',()=>{delete window.roomConnections[conn.peer];delete sharedStudents[conn.peer];renderShared()});
+    conn.on('close',()=>{delete window.roomConnections[conn.peer];delete sharedStudents[conn.peer];renderShared();sendToAll(roomSnapshot())});
   });
   peer.on('error',e=>setRoomStatus('تعذر الاتصال: '+(e.type||'خطأ في الشبكة')));
 }
@@ -277,14 +354,17 @@ $('joinRoom').onclick=()=>{
   if(!roomId){$('roomCodeInput').focus();setRoomStatus('كود الغرفة مطلوب للانضمام');return}
   isHost=false;resultsRevealed=false;setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer();setupPeerEvents();
   peer.on('open',()=>{hostConn=peer.connect(roomId,{reliable:true});hostConn.on('open',()=>{hostConn.send({type:'join',studentId:peer.id,studentName});setRoomStatus('جارٍ الانضمام إلى الغرفة...')});hostConn.on('data',msg=>{
-    if(msg.type==='state')receiveRoomState(msg);
+    if(msg.type==='state'){receiveRoomState(msg);if(cur>=0)setRoomStatus('تم الاتصال بالغرفة.')}
     if(msg.type==='answer')receiveAnswer(msg,false);
+    if(msg.type==='roomClosed'){handleRoomClosed();return}
     if(msg.type==='answerRejected'){
       const rejected=msg.answer,key=answerKey(rejected.answerType,rejected.question);
-      delete S[key];lockedAnswers[key]=rejected;updateStudent(rejected.studentId,rejected.studentName);sharedStudents[rejected.studentId].answers[key]=Number(rejected.value);renderShared();paintRoomAnswer(rejected);setRoomStatus('سبقك طالب آخر إلى هذا السؤال.');sc();
+      delete S[key];lockedAnswers[key]=rejected;updateStudent(rejected.studentId,rejected.studentName);
+      if(rejected.privacyHidden)sharedStudents[rejected.studentId].hiddenFromStudents=true;else sharedStudents[rejected.studentId].answers[key]=Number(rejected.value);
+      renderShared();paintRoomAnswer(rejected);setRoomStatus('سبقك طالب آخر إلى هذا السؤال.');sc();
     }
     if(msg.type==='reveal'){sharedStudents=msg.students||sharedStudents;lockedAnswers=msg.lockedAnswers||lockedAnswers;if(msg.orders)roomQuestionOrders=msg.orders;resultsRevealed=true;renderShared();showResults()}
-  });hostConn.on('close',()=>setRoomStatus('انقطع الاتصال بالغرفة'))});
+  });hostConn.on('close',()=>{if(!isHost&&peer){leaveRoom();home();setRoomStatus('انقطع اتصال المسؤول؛ تم إغلاق الغرفة.')}else setRoomStatus('انقطع الاتصال بالغرفة')})});
   }).catch(e=>setRoomStatus(e.message));
 };
 function home(){cur=-1;$("quiz").classList.add("hide");$("home").classList.remove("hide");
@@ -296,7 +376,7 @@ const T=C[i][2],M=C[i][3];
 $("l1").innerHTML=T.map((q,k)=>{const actual=questionAt('t',k,i);return `<div class="q" id="t${k}"><p class="tx"><b>${k+1}.</b>${actual[0]}</p><div class="row"><button class="o" onclick="at(${k},1)">صح</button><button class="o" onclick="at(${k},0)">خطأ</button></div></div>`}).join("");
 $("l2").innerHTML=M.map((q,k)=>{const actual=questionAt('m',k,i);return `<div class="q mc" id="m${k}"><p class="tx"><b>${k+1}.</b>${actual[0]}</p>${actual[1].map((o,j)=>`<button class="o" onclick="am(${k},${j})">${o}</button>`).join("")}</div>`}).join("");
 sc();renderShared();updateHostButtons();syncRoomLocks();
-if(isHost&&peer){sharedStudents={};lockedAnswers={};updateStudent(studentId,studentName);sendToAll(roomSnapshot());renderShared()}
+if(isHost&&peer){Object.entries(sharedStudents).forEach(([id,st])=>sharedStudents[id]={...st,answers:{}});lockedAnswers={};updateStudent(studentId,studentName);sendToAll(roomSnapshot());renderShared()}
 scrollTo(0,0)}
 function fin(el,ok,msg){if(!el)return;clearFeedback(el);const f=document.createElement("div");f.className="fb "+(ok?"g":"b");f.textContent=msg;el.appendChild(f)}
 function at(k,v){const key='t'+k;if(S[key]!==undefined||lockedAnswers[key])return;S[key]=v;const q=questionAt('t',k),el=$('t'+k);el.querySelectorAll('.o').forEach(x=>x.disabled=true);
@@ -316,7 +396,7 @@ function shuffledOrder(length){const a=Array.from({length},(_,i)=>i);for(let i=a
 function resetQuiz(){
   if(peer&&!isHost)return;
   if(peer){
-    resetVersion++;resultsRevealed=false;lockedAnswers={};sharedStudents={};
+    resetVersion++;resultsRevealed=false;lockedAnswers={};Object.entries(sharedStudents).forEach(([id,st])=>sharedStudents[id]={...st,answers:{}});
     roomConfig.chapters.forEach(ch=>roomQuestionOrders[ch]={t:shuffledOrder(C[ch][2].length),m:shuffledOrder(C[ch][3].length)});
     S={};go(cur,true);
   }else{
@@ -326,7 +406,10 @@ function resetQuiz(){
 $('rst').onclick=resetQuiz;
 document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>$(b.dataset.j).scrollIntoView({behavior:"smooth"}));
 $('finishRoom').onclick=()=>{if(isHost)showResults()};
-$('nextChapter').onclick=()=>{if(!isHost)return;chapterPos++;resultsRevealed=false;go(roomConfig.chapters[chapterPos]);sendToAll(roomSnapshot())};
+function switchRoomChapter(pos){if(!isHost||!peer||pos<0||pos>=roomConfig.chapters.length)return;chapterPos=pos;resultsRevealed=false;go(roomConfig.chapters[chapterPos])}
+$('prevChapter').onclick=()=>switchRoomChapter(chapterPos-1);
+$('nextChapter').onclick=()=>switchRoomChapter(chapterPos+1);
+$('chapterSelect').onchange=e=>switchRoomChapter(Number(e.target.value));
 function route(){const m=/^#ch([1-3])$/.exec(location.hash);if(m&&C[m[1]-1])go(m[1]-1);else home()}
 addEventListener("hashchange",()=>{const m=/^#ch([1-3])$/.exec(location.hash);if(m&&C[m[1]-1]&&cur!=m[1]-1)go(m[1]-1);else if(!m&&cur>=0)home()});
 route();
