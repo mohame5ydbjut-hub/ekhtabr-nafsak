@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك في تصميم المواقف التعليمية (النسخة الشاملة)</title>
+<meta name="claude:search" content="موقع تدريب تفاعلي شامل على ملخص مقرر تصميم المواقف التعليمية، يدمج نسختين من الأسئلة بلا تكرار. يختار الطالب الفصل (الأول أو الثاني أو الرابع) ثم يحل أسئلة صح وخطأ واختيار من متعدد في صفحة مقسومة إلى جزأين مع تصحيح فوري. يشبه اختبارات المراجعة وبطاقات المذاكرة.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f9;--card:#fff;--ink:#14213d;--mute:#5a6785;--line:#cdd6e8;--acc:#2b59ff;--acc2:#e8eeff;--gold:#ffb703;--ok:#0f9d6a;--okbg:#e2f6ee;--no:#d6334a;--nobg:#fde8ec;--bar:#dde5f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--ink:#e8eeff;--mute:#9fb0d6;--line:#2b3a5e;--acc:#7c9bff;--acc2:#1f2c52;--gold:#ffc83d;--ok:#3ddc9a;--okbg:#10382b;--no:#ff6b83;--nobg:#42182a;--bar:#1f2b4a}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#172038;--ink:#e8eeff;--mute:#9fb0d6;--line:#2b3a5e;--acc:#7c9bff;--acc2:#1f2c52;--gold:#ffc83d;--ok:#3ddc9a;--okbg:#10382b;--no:#ff6b83;--nobg:#42182a;--bar:#1f2b4a}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:1080px;margin:auto;padding:18px 14px 60px}
+.hide{display:none!important}
+h1{font-size:1.9rem;line-height:1.4;margin:.3em 0 .2em;font-weight:800}
+.lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.ch{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,border-color .15s}
+.ch:hover,.ch:focus-visible{transform:translateY(-3px);border-color:var(--acc);outline:0}
+.ch .url{display:flex;align-items:center;gap:6px;background:var(--bar);padding:6px 10px;direction:ltr;font:600 .78rem/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
+.ch .url i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.ch .url b{margin-left:auto;font-weight:600;background:var(--card);padding:2px 8px;border-radius:6px}
+.ch .bd{padding:12px 14px 14px}
+.ch h3{margin:0;font-size:1.15rem;font-weight:800;color:var(--acc)}
+.ch p{margin:2px 0 0;color:var(--mute);font-size:.95rem;line-height:1.6}
+.ch .ct{display:inline-block;margin-top:8px;font-size:.82rem;font-weight:700;background:var(--acc2);color:var(--acc);padding:1px 10px;border-radius:20px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .t{flex:1;min-width:150px;font-weight:800;font-size:1.1rem}
+.btn{font-family:inherit;font-weight:700;font-size:.95rem;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:10px;padding:5px 14px;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--acc);color:var(--bg);outline:0}
+.tot{font-weight:800;color:var(--ink);background:var(--gold);color:#3a2800;padding:2px 12px;border-radius:20px;font-size:.95rem}
+.jump{display:none;gap:8px;margin:10px 0 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;align-items:start}
+.win{background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.wh{display:flex;align-items:center;gap:8px;background:var(--bar);padding:8px 14px;font-weight:800}
+.wh i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.wh span{flex:1;margin-right:4px}
+.wh em{font-style:normal;font-size:.88rem;color:var(--acc);background:var(--card);border-radius:20px;padding:0 10px}
+.q{padding:12px 14px;border-top:1px solid var(--line)}
+.q .tx{margin:0 0 8px;font-weight:500}
+.q .tx b{color:var(--acc);margin-left:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.o{font-family:inherit;font-size:.98rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer;text-align:right}
+.mc .o{display:block;width:100%;margin:6px 0}
+.o:hover:not(:disabled),.o:focus-visible{border-color:var(--acc);outline:0}
+.o:disabled{cursor:default}
+.o.r{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.o.x{background:var(--nobg);border-color:var(--no)}
+.fb{margin-top:8px;font-size:.93rem;line-height:1.7;padding:7px 11px;border-radius:9px}
+.fb.g{background:var(--okbg)}.fb.b{background:var(--nobg)}
+@media (max-width:820px){.cols{grid-template-columns:1fr}.jump{display:flex}h1{font-size:1.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<div class="wrap">
+<section id="home">
+<h1>اختبر نفسك في تصميم المواقف التعليمية (النسخة الشاملة)</h1>
+<p class="lead">اختر الفصل لتفتح صفحته. الفصل الثالث ملغي. في كل فصل جزء صح وخطأ وجزء اختر من متعدد، والتصحيح يظهر فور إجابتك.</p>
+<div class="room" id="roomBox">
+  <h2>اختبار جماعي للطلاب</h2>
+  <p>أنشئ غرفة وحدد الفصول وطريقة إظهار الإجابات، ثم شارك الكود مع الطلاب.</p>
+  <div class="roomrow"><b>الفصول التي سيحلها الطلاب:</b>
+    <label><input type="checkbox" class="chapterPick" value="0" checked> الأول</label>
+    <label><input type="checkbox" class="chapterPick" value="1"> الثاني</label>
+    <label><input type="checkbox" class="chapterPick" value="2"> الرابع</label>
+  </div>
+  <div class="roomrow"><b>إظهار الإجابات:</b>
+    <select id="answerMode" class="room input"><option value="live">إظهار اختيار الطالب فورًا</option><option value="hidden">إظهار أن الطالب أجاب فقط</option></select>
+  </div>
+  <div class="roomrow">
+    <input id="studentName" maxlength="24" placeholder="اسم الطالب" autocomplete="name">
+    <button class="btn" id="createRoom">إنشاء غرفة</button>
+    <input id="roomCodeInput" maxlength="12" placeholder="كود الغرفة">
+    <button class="btn" id="joinRoom">انضمام</button>
+  </div>
+  <div class="roomrow"><span id="roomStatus" class="roomstatus">غير متصل بغرفة</span><span id="roomCodeView" class="roomcode hide"></span></div>
+</div>
+<div class="tabs" id="tabs"></div>
+</section>
+<section id="quiz" class="hide">
+<div class="top"><button class="btn" id="back">الفصول</button><div class="t" id="qt"></div><span class="tot" id="tot"></span><button class="btn" id="rst">إعادة</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom">إنهاء وإظهار النتائج</button></div>
+<div class="jump"><button class="btn" data-j="p1">صح وخطأ</button><button class="btn" data-j="p2">اختر من متعدد</button></div>
+<div class="shared" id="sharedBox"><h3>إجابات الطلاب في الغرفة</h3><div id="sharedAnswers"><span class="roomstatus">لم تصل إجابات بعد.</span></div></div>
+<div class="cols">
+<div class="win" id="p1"><div class="wh"><i></i><i></i><i></i><span>صح وخطأ</span><em id="s1"></em></div><div id="l1"></div></div>
+<div class="win" id="p2"><div class="wh"><i></i><i></i><i></i><span>اختر من متعدد</span><em id="s2"></em></div><div id="l2"></div></div>
+</div></section></div>
+<script>
+// [عنوان, وصف, [[عبارة, 1=صح/0=خطأ, تصحيح]], [[سؤال,[خيارات],رقم الصحيح]]]
+const C=[["التصميم التعليمي","المفهوم والاستراتيجيات ووظائف النماذج وأنماط التعلم",[["التعليم التقليدي يركز على محتوى المادة، بينما تركز نماذج التصميم التعليمي على المتعلم واحتياجاته.",1],["يهدف التصميم إلى بناء بيئة تعليمية غنية تحقق الأهداف مع المجموعات الكبيرة والصغيرة أو مع المتعلم فرديًا.",1],["يعد تفريد التعليم ضروريًا لأن المتعلمين يختلفون في القدرات وسرعة التعلم وأنماطهم.",1],["التصميم التعليمي كعلم هو فرع معرفي يهتم بالأبحاث والنظريات الخاصة باستراتيجيات التعليم.",0,"هذا تعريف التصميم كتخصص. أما كعلم فهو تحديد العناصر الأساسية لبناء المواقف التعليمية وتطويرها وتطبيقها وتقويمها."],["التصميم التعليمي كعملية يبدأ بتطبيق مواد التعلم ثم يحلل الاحتياجات.",0,"يبدأ بتحليل احتياجات التعلم والأهداف، ثم تطوير نظام الاتصال، ثم بناء المواد وتطبيقها وتقويمها."],["يجب أن تكون أهداف برامج الوسائط عامة وغير قابلة للقياس.",0,"يجب أن تكون واضحة قابلة للقياس ومرتبطة بخصائص المتعلمين ودوافعهم."],["التصميم التعليمي كواقع يبدأ دائمًا من المرحلة الأولى فقط.",0,"يمكن أن يبدأ عند أي مرحلة من مراحل الموقف التعليمي."],["تتيح وظيفة التنبؤ توقع التعلم الفعال عند تطبيق الإجراءات بصورة صحيحة.",1],["استراتيجيات إدارة التعلم تختص بترتيب المحتوى وتسلسل الأحداث التعليمية.",0,"هذه استراتيجيات التنظيم. أما إدارة التعلم فتخص قرارات تساعد المتعلم على التفاعل وممارسة الأنشطة."],["في الدراسة المستقلة يختار الطالب الوقت والسرعة ويستطيع إيقاف التسجيل وإعادته.",1],["تصميم التدريس نظام جزئي أو عمل فردي يركز على درس وأهداف سلوكية محددة.",1],["من صعوبات نظام التوجيه السمعي انخفاض التكلفة المبدئية.",0,"من صعوباته ارتفاع التكلفة المبدئية، إلى جانب الوقت والمهارات الفنية ونقص المتخصصين."],["وظيفة الإدارة والتنسيق هي رسم الخطط واختيار الأنشطة والطرق.",0,"هذه وظيفة التوجيه. أما الإدارة والتنسيق فتنظم جهود فريق المشروع."],["نشأ التعليم المبرمج لمواجهة سلبية الاستماع.",1],["وظيفة الضبط والتحكم تضبط مسار التصميم بالتقويم البنائي المستمر.",1],["في البرمجة التفرعية تنقل الإجابة الخاطئة الطالب إلى إطار علاجي يشرح الخطأ.",1],["عدد طلاب المجموعة الصغيرة في نظام التوجيه السمعي عادة ثمانية طلاب.",1],["يركز التعلم البنائي على التعلم التعاوني والتعلم الموقفي.",1],["لقاءات المجموعات الكبيرة تدخل غالبًا في تقويم الطلاب.",0,"هدفها إثارة الدافعية والتواصل ولا تدخل غالبًا في التقويم."],["الاستقراء والاستدلال طريقتان للتعلم بالاكتشاف.",1],["إذا تجاوز الخطأ في تجريب البرنامج المبرمج 10% تُعدَّل الأطر.",1],["يتيح التعلم بالاكتشاف الحر صياغة الفروض وتصميم التجارب بعد إتقان النوعين السابقين.",1]],[["أي استراتيجية تنظم الاتصال بين المتعلم والمحتوى وتختار الوسيط المناسب؟",["نقل الرسالة والاتصال","التنظيم","إدارة التعلم","التقويم"],0],["التصميم التعليمي يرتبط عادةً بـ:",["المادة التعليمية والمقرر وأهدافه العامة","درس واحد وأهداف سلوكية فقط","عمل المعلم وحده","التقويم النهائي فقط"],0],["أي مما يلي ليس من شروط التصميم الفعال؟",["الفاعلية","الكفاءة","سهولة الاستخدام لجميع المتعلمين","التعقيد الشديد في المحتوى"],3],["أي مما يلي من أنواع التفاعل في برامج الوسائط؟",["متعلم–محتوى","جهاز–جهاز","محتوى–محتوى","معلم–معلم فقط"],0],["ارتبط التعليم المبرمج بالعالم:",["سكينر","بوستلويت","أوزبل","برلو"],0],["تتم الدراسة المستقلة في نظام التوجيه السمعي في:",["معمل مقصورات مجهزة","قاعة محاضرات كبيرة","ملعب مدرسي","مكتبة عامة"],0],["البرمجة التي يسير فيها الطالب في مسار واحد ويكتب إجابته ثم تظهر الصحيحة هي:",["الخطية","التفرعية","الحرة","الهرمية"],0],["أي مما يلي من عناصر التعليم المبرمج؟",["معرفة فورية بالنتائج","تأجيل التغذية الراجعة","خطوات كبيرة متباعدة","تتابع عشوائي للمعلومات"],0],["تُجرَّب النسخة الأولية من البرنامج المبرمج على:",["5 إلى 10 طلاب","15 إلى 40 طالبًا","100 طالب","طالب واحد فقط"],0],["تجرى التجربة الأكبر للبرنامج المبرمج على:",["15 إلى 40 طالبًا","5 إلى 10 طلاب","طالب واحد","ألف طالب"],0],["نوع الاكتشاف القائم على مشكلة وتوجيهات عامة هو:",["شبه الموجه","الموجه","الحر","الاستقرائي"],0],["أي مما يلي من دور المعلم في التعلم بالاكتشاف؟",["صياغة الأسئلة الفرعية وإعداد المواد","تقديم المعلومات جاهزة فقط","عدم تقويم الطلاب","الابتعاد عن الأنشطة"],0],["الوظيفة التي تصف العمليات والتفاعلات حتى لا ينسى أي مكون هي:",["الوصف","التنبؤ","التحليل","التوجيه"],0],["ارتبط نموذج جوناسن في الملخص بـ:",["بيئات التعلم البنائية","التعليم المبرمج","التوجيه السمعي","الاكتشاف الموجه"],0]],"1"],["النظريات والنماذج","النظم والاتصال والسلوكية والجشتالت وأوزبل والبنائية",[["تركز النظرية السلوكية على الشروط والتعزيز، وتركز المعرفية على معالجة المعلومات.",1],["الحدود في نظرية النظم هي العوامل الفيزيقية والاجتماعية المحيطة بالنظام.",0,"هذه بيئة التعلم. أما الحدود فهي الفاصل الذي يتم عنده تبادل الخبرات بين النظام والمنظومات الفرعية."],["تسمح نظرية النظم بفصل الأهداف عن المحتوى والأنشطة والتقويم.",0,"تنظر للتعليم كنظام مترابط لا يمكن فيه فصل الأهداف عن المحتوى والأنشطة والطرق والتقويم."],["تشمل المدخلات المعنوية الأهداف والسياسات والمعلومات.",1],["المدخلات هي نواتج التعلم ومؤشر نجاح النظام.",0,"هذه المخرجات. أما المدخلات فمادية وبشرية ومعنوية وتكنولوجية."],["يبرز نموذج برلو البيئة والتغذية الراجعة بدرجة كافية.",0,"لا يبرز البيئة والتغذية الراجعة بما يكفي."],["يرى شرام أن الاتصال خطي وليس دائريًا تفاعليًا.",0,"يرى شرام أن الاتصال دائري تفاعلي."],["بحسب قانون التبعية والتجاور، الأشياء المرتبطة والمتشابهة أسهل تعلمًا.",1],["بحسب قانون الأثر، الرضا يقوي الرابطة بين الموقف والاستجابة.",1],["من خطوات السلوكية تحديد السلوك النهائي ومعرفة المعلومات القبلية.",1],["قانون الاستعداد ينص على أن تكرار التعلم بطرق متعددة يقوي الرابطة.",0,"هذا قانون التكرار. أما الاستعداد فيعني تحديد الاستعدادات والسلوك المدخلي قبل البدء."],["قد يكون انتقال أثر التعلم إلى موقف جديد إيجابيًا أو سلبيًا.",1],["ينتقل أثر التعلم إلى موقف جديد كلما اشترك مع الموقف الأصلي في العناصر والطرائق.",1],["مبدأ التقارب في الجشتالت يعني أن العناصر المتشابهة تدرك كوحدة.",0,"هذا مبدأ التشابه. أما التقارب فيعني أن القرب الزماني والمكاني يسهل الإدراك والتذكر."],["ترى الجشتالت أن التعلم الأفضل يحدث بالاستبصار ورؤية الموقف كوحدة كلية.",1],["تصبح المعلومات الجديدة عند أوزبل ذات معنى عندما ترتبط بالبنية المعرفية السابقة.",1],["تنظم المعلومات عند أوزبل من الأقل عمومية إلى العام.",0,"تنظم من العام إلى الأقل عمومية في بناء هرمي منطقي."],["في البنائية يتحول المتعلم من منتج إلى مستهلك للمعرفة.",0,"يتحول من مستهلك إلى منتج."],["في النموذج الشبكي الهرمي تكون المفاهيم العامة في الأعلى والأقل عمومية في الأسفل.",1],["في التنشيط الانتشاري تعتمد قوة العلاقة بين المفاهيم على ترابط المعاني ودرجة الاستخدام.",1],["تُخزَّن المعلومات الجديدة في الذاكرة حرفيًا كما وردت.",0,"يعاد تشكيلها في ضوء الخبرات السابقة ولا تُخزَّن حرفيًا."],["في البنائية يكون المعلم مصدرًا احتياطيًا للمعلومات.",1]],[["كم سؤالًا يحلل بها لاسويل الاتصال؟",["خمسة","ثلاثة","أربعة","ستة"],0],["أي مما يلي مثال على المدخلات المادية؟",["الأجهزة والمعدات","القيم والاتجاهات","الأهداف والسياسات","المعارف والأساليب"],0],["أي نظرية اتصال تصف الاتصال بأنه دائري تفاعلي؟",["شرام","لاسويل","برلو","سكينر"],0],["أي مما يلي يتضمنه نموذج شرام؟",["مجالا خبرة المرسل والمستقبل","الاتصال الخطي فقط","حذف التغذية الراجعة","الاستغناء عن الرسالة"],0],["القانون القائل بأن المتعلم يميل لتكرار الفعل الأخير الذي أوصله للهدف هو:",["الحداثة","الأثر","التكرار","الاستعداد"],0],["السؤال «عبر أي قناة؟» عند لاسويل يقابله في التعليم:",["الوسيط","المتعلم","الأهداف","السلوك"],0],["أي مبدأ في الجشتالت يعني أن التقارب الزماني والمكاني يسهل الإدراك والتذكر؟",["التقارب","التشابه","الاستمرار الجيد","الخبرة السابقة"],0],["القانون الذي يقتضي تحديد الاستعدادات والسلوك المدخلي قبل البدء هو:",["قانون الاستعداد","قانون الأثر","قانون التكرار","قانون الحداثة"],0],["دور المعلم في البنائية هو:",["موجه ومرشد وميسر","مصدر وحيد للمعلومات","ملقن فقط","مراقب سلبي"],0],["المبدأ الذي يوصي بتفضيل المثال السار خاصة في البداية هو:",["الاستمرار الجيد","التشابه","التقارب","الخبرة السابقة"],0],["أي مما يلي ليس من المفاهيم الأساسية لنظرية النظم؟",["الإعلانات","المدخلات","العمليات","الحدود"],0],["أولى خطوات نموذج أوزبل هي:",["عرض موقف جديد","إعادة بناء المفاهيم هرميًا","تقديم الاختبار النهائي","حذف المفاهيم السابقة"],0],["المدخل الأهم في الموقف التعليمي هو:",["الطالب","الجهاز","القاعة","الجدول"],0],["أي مما يلي تتصف به البيئة التقليدية؟",["تعلم تنافسي وتذكر وكتاب واحد","تعلم تعاوني ومصادر متعددة","محور المتعلم","المعلم ميسر"],0]],"2"],["مراحل تصميم الموقف التعليمي","التحليل والتصميم والتطوير والتنفيذ والتقويم",[["تسلسل المراحل: التحليل، التصميم، التطوير والإنتاج، التنفيذ، التقويم.",1],["التقويم والتغذية الراجعة يعيدان تحسين جميع المراحل.",1],["يصف الهدف التعليمي المهارات الكلية النهائية المتوقعة بعد التعلم.",1],["يُجرى تحليل المهمة على مستوى المقرر ثم الوحدات ثم الدروس.",1],["التحليل الهرمي مناسب لتحليل خطوات الإجراءات المتتابعة.",0,"الإجرائي هو المناسب للإجراءات. أما الهرمي فللمفاهيم والمبادئ والحقائق."],["السلوك المدخلي هو المهارات التي يمتلكها المتعلم بعد انتهاء التعليم.",0,"هو المهارات التي يجب أن يمتلكها المتعلم قبل بدء التعليم."],["التحليل الانتقالي يجمع بين الإجرائي والهرمي.",1],["من خطوات التصميم ربط الاختبارات بالأهداف.",1],["في مرحلة التصميم تُنتَج المواد والتجهيزات الحقيقية.",0,"هذه مرحلة التطوير والإنتاج. أما التصميم فيضع المخططات وصياغة الأهداف وخطة التقويم."],["الأفضل في صياغة الأهداف الأدائية استخدام أفعال مثل «يفهم ويدرك».",0,"الأفضل استبدالها بأفعال قابلة للقياس مثل يذكر ويشرح ويفرق ويرسم."],["تركز الأهداف الأدائية على سلوك المعلم.",0,"تركز على سلوك المتعلم لا المعلم."],["لا يجمع الهدف الأدائي أكثر من فعل سلوكي واحد.",1],["يفضل ألا يقل الإتقان عن 85% في القياس والتقويم.",1],["في تقديم المعلومات يكون الترتيب من الصعب إلى السهل.",0,"الترتيب من السهل إلى الصعب، ومن الفرعي إلى الكلي، ومن المادي إلى المجرد."],["التقويم التكويني الفردي يكون لثلاثة أفراد: مرتفع ومتوسط ومنخفض.",1],["التعلم التعاوني يقوم على مجموعات صغيرة ذات اعتماد متبادل ومسؤولية فردية.",1],["التقويم الميداني يكون من 10 إلى 20 فردًا.",0,"الميداني 30 فردًا فأكثر، أما المجموعة الصغيرة فمن 10 إلى 20."],["تفحص مرحلة التنفيذ صدق الاختبار وثباته.",0,"ذلك في التطوير والإنتاج. أما التنفيذ فيفحص تأهيل المعلم وملاءمة البيئة وتعلم الطلاب."],["هدف الاختبارات محكية المرجع مجرد ترتيب الفروق الفردية.",0,"تقيس اكتساب المعارف والمهارات والوصول إلى مستوى الإتقان."],["من المبادئ العامة احترام المتعلم وإشراكه في النقاش والمهام.",1],["ينبغي اختيار أحدث وسيلة دائمًا لمجرد حداثتها.",0,"المعيار هو ملاءمة المحتوى والهدف والمتعلم والبيئة."],["التقويم الختامي يحكم على تحقق النواتج.",1]],[["أي مرحلة تهدف إلى تحديد المشكلة وتحليل خصائص المتعلمين؟",["التحليل","التنفيذ","التقويم","التصميم"],0],["أي مما يلي من خصائص المتعلم التي تُحلَّل؟",["العمر العقلي والزمني","لون القاعة","نوع الجهاز","سعر الكتاب"],0],["أي مرحلة تحول نتائج التحليل والتصميم إلى مواد واختبارات حقيقية؟",["التطوير والإنتاج","التحليل","التنفيذ","التقويم"],0],["أي مرحلة تضع هيكل المادة وتسلسلها وخطة التقويم؟",["التصميم","التحليل","التنفيذ","التقويم"],0],["أي مرحلة هي التطبيق الفعلي للموقف والبدء بالتدريس بالمواد المعدة؟",["التنفيذ","التصميم","التحليل","الإنتاج"],0],["تتضمن مرحلة ما قبل التعليم في استراتيجية التعليم:",["الدافعية والأهداف والمتطلبات القبلية","الاختبار النهائي","علاج الضعف","التقويم الميداني"],0],["أي نوع من تحليل المهمة يناسب المفاهيم والمبادئ والحقائق؟",["الهرمي","الإجرائي","الانتقالي","الخطي"],0],["التقويم الميداني يكون على:",["30 فردًا فأكثر بعينة ممثلة","ثلاثة أفراد","من 10 إلى 20 فردًا","طالب واحد"],0],["أي نوع من تحليل المهمة مخرجات كل خطوة فيه مدخلات للتي بعدها؟",["الإجرائي","الهرمي","الانتقالي","الجشتالتي"],0],["من صعوبات تحليل المهمة:",["الخلط بين تحليل المهمة والمحتوى","وضوح الأهداف","سهولة اختيار النوع","قلة الخطوات"],0],["أي مما يلي من نماذج تنظيم وعرض المحتوى؟",["برونر (المنهج الحلزوني)","لاسويل","سكينر","برلو"],0],["ارتبط ريجلوث في الملخص بنموذج:",["التوسعي","الحلزوني","الهرمي لجانييه","خريطة هانف"],0],["تتضمن المتابعة في استراتيجية التعليم:",["علاج من لم يتقنوا وامتداد لمن أتقنوا","حذف الاختبارات","إلغاء الأهداف","إيقاف التغذية الراجعة"],0],["تبدأ عبارة مفتاح الحفظ السريع بـ:",["حلّل المشكلة والمتعلم والمهمة","نفّذ الموقف","قوّم وعدّل","طوّر المواد"],0]],"4"]];
+C.forEach(c=>c[3].forEach((q,k)=>{const r=(k*3+1)%4,o=q[1];q[1]=o.slice(r).concat(o.slice(0,r));q[2]=(q[2]-r+4)%4}));
+const $=i=>document.getElementById(i),N=["الأول","الثاني","الرابع"];
+let cur=-1,S={};
+// بيانات الغرفة الجماعية
+let peer=null, hostConn=null, isHost=false, roomId='', studentId='', studentName='', sharedStudents={};
+let peerLoading=null;
+function loadPeer(){
+  if(window.Peer)return Promise.resolve();
+  if(peerLoading)return peerLoading;
+  peerLoading=new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+    tag.onload=()=>resolve(); tag.onerror=()=>reject(new Error('تعذر تحميل خدمة الاتصال الجماعي'));
+    document.head.appendChild(tag);
+  });
+  return peerLoading;
+}
+let roomConfig={chapters:[0],mode:'live'}, resultsRevealed=false, chapterPos=0;
+const roomStatus=$('roomStatus'), roomCodeView=$('roomCodeView');
+function setRoomStatus(t){if(roomStatus)roomStatus.textContent=t}
+function makeRoomId(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function sendToAll(msg){
+  if(!isHost)return;
+  Object.values(window.roomConnections||{}).forEach(c=>{if(c&&c.open)c.send(msg)});
+}
+function roomSnapshot(){return {type:'state',chapter:cur,students:sharedStudents,config:roomConfig,revealed:resultsRevealed}}
+function showRoomCode(code){roomCodeView.textContent='كود الغرفة: '+code;roomCodeView.classList.remove('hide')}
+function updateStudent(id,name){if(!sharedStudents[id])sharedStudents[id]={name:name||'طالب',answers:{}};else if(name)sharedStudents[id].name=name}
+function publishAnswer(type,k,v){
+  if(!peer||!studentId)return;
+  updateStudent(studentId,studentName);
+  sharedStudents[studentId].answers[type+k]=v;
+  const msg={type:'answer',studentId,studentName,answerType:type,question:k,value:v};
+  if(isHost){sendToAll(msg);renderShared()}else if(hostConn&&hostConn.open)hostConn.send(msg);
+}
+function receiveAnswer(msg){
+  updateStudent(msg.studentId,msg.studentName);
+  sharedStudents[msg.studentId].answers[msg.answerType+msg.question]=msg.value;
+  renderShared();
+  if(isHost)sendToAll(msg);
+}
+function answerText(type,k,v){
+  const q=type==='t'?C[cur][2][k]:C[cur][3][k];
+  return type==='t'?(v?'صح':'خطأ'):q[1][v];
+}
+function renderShared(){
+  const box=$('sharedAnswers');if(!box)return;
+  const entries=Object.values(sharedStudents);
+  if(!entries.length){box.innerHTML='<span class="roomstatus">لم تصل إجابات بعد.</span>';return}
+  box.innerHTML=entries.map(st=>{
+    const arr=Object.entries(st.answers||{}).map(([key,val])=>{
+      const type=key[0], k=Number(key.slice(1));
+      const shown=(roomConfig.mode==='live'||resultsRevealed)?answerText(type,k,val):'تم تسجيل الإجابة';
+      return `<div class="answerline">${type==='t'?'صح/خطأ':'اختيار'} ${k+1}: <b>${shown}</b></div>`
+    }).join('');
+    return `<div class="studentcard"><span class="studentname">${st.name||'طالب'}</span>${arr||'<div class="answerline">لم يجب بعد</div>'}</div>`
+  }).join('');
+}
+function showResults(){
+  resultsRevealed=true;
+  if(isHost){sendToAll({type:'reveal',students:sharedStudents});}
+  renderShared();
+  // عرض التصحيح والنتيجة محليًا بعد الإنهاء فقط
+  document.querySelectorAll('.fb').forEach(x=>x.remove());
+  const T=C[cur][2],M=C[cur][3];
+  T.forEach((q,k)=>{if(S['t'+k]!==undefined){const el=$('t'+k);fin(el,S['t'+k]==q[1],S['t'+k]==q[1]?'إجابة صحيحة.':'الإجابة الصحيحة: '+(q[1]?'صح.':'خطأ. '+q[2]))}});
+  M.forEach((q,k)=>{if(S['m'+k]!==undefined){const el=$('m'+k);fin(el,S['m'+k]==q[2],S['m'+k]==q[2]?'إجابة صحيحة.':'الإجابة الصحيحة: '+q[1][q[2]])}});
+  sc();
+}
+function setRoomConfigFromForm(){
+  const picks=[...document.querySelectorAll('.chapterPick:checked')].map(x=>Number(x.value));
+  if(!picks.length){setRoomStatus('اختر فصلًا واحدًا على الأقل');return false}
+  roomConfig={chapters:picks,mode:$('answerMode').value}; chapterPos=0; return true;
+}
+function updateHostButtons(){
+  $('nextChapter').classList.toggle('hide',!(isHost&&roomConfig.chapters.length>chapterPos+1));
+  $('finishRoom').classList.toggle('hide',!(isHost&&peer));
+}
+function setupPeerEvents(){
+  peer.on('open',id=>{studentId=id;updateStudent(id,studentName);setRoomStatus(isHost?'الغرفة مفتوحة ويمكن للطلاب الانضمام.':'تم الاتصال بالغرفة.');renderShared()});
+  peer.on('connection',conn=>{
+    if(!isHost)return;
+    (window.roomConnections||(window.roomConnections={}))[conn.peer]=conn;
+    conn.on('open',()=>conn.send(roomSnapshot()));
+    conn.on('data',msg=>{
+      if(msg.type==='join'){updateStudent(msg.studentId,msg.studentName);sendToAll(roomSnapshot());renderShared()}
+      if(msg.type==='answer')receiveAnswer(msg);
+    });
+    conn.on('close',()=>{delete window.roomConnections[conn.peer];delete sharedStudents[conn.peer];sendToAll({type:'state',chapter:cur,students:sharedStudents});renderShared()});
+  });
+  peer.on('error',e=>setRoomStatus('تعذر الاتصال: '+(e.type||'خطأ في الشبكة')));
+}
+$('createRoom').onclick=()=>{
+  studentName=($('studentName').value||'طالب').trim();
+  if(!studentName){setRoomStatus('اكتب اسم الطالب أولًا');return}
+  if(!setRoomConfigFromForm())return;
+  roomId=makeRoomId();isHost=true;resultsRevealed=false;window.roomConnections={};setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer(roomId);showRoomCode(roomId);setupPeerEvents()}).catch(e=>setRoomStatus(e.message));
+};
+$('joinRoom').onclick=()=>{
+  studentName=($('studentName').value||'طالب').trim();roomId=($('roomCodeInput').value||'').trim().toUpperCase();
+  if(!studentName||!roomId){setRoomStatus('اكتب اسم الطالب وكود الغرفة');return}
+  isHost=false;resultsRevealed=false;setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer();setupPeerEvents();
+  peer.on('open',()=>{hostConn=peer.connect(roomId,{reliable:true});hostConn.on('open',()=>{hostConn.send({type:'join',studentId:peer.id,studentName});setRoomStatus('جارٍ الانضمام إلى الغرفة...')});hostConn.on('data',msg=>{
+    if(msg.type==='state'){roomConfig=msg.config||roomConfig;resultsRevealed=!!msg.revealed;if(typeof msg.chapter==='number'&&msg.chapter>=0){go(msg.chapter,true)}sharedStudents=msg.students||{};renderShared();updateHostButtons()}
+    if(msg.type==='answer')receiveAnswer(msg);
+    if(msg.type==='reveal'){sharedStudents=msg.students||sharedStudents;resultsRevealed=true;showResults()}
+  });hostConn.on('close',()=>setRoomStatus('انقطع الاتصال بالغرفة'))});
+  }).catch(e=>setRoomStatus(e.message));
+};
+function home(){cur=-1;$("quiz").classList.add("hide");$("home").classList.remove("hide");
+$("tabs").innerHTML=C.map((c,i)=>`<button class="ch" onclick="go(${i})"><div class="url"><i></i><i></i><i></i><b>chapter-${c[4]}.html</b></div><div class="bd"><h3>الفصل ${N[i]}</h3><b>${c[0]}</b><p>${c[1]}</p><span class="ct">${c[2].length} صح وخطأ + ${c[3].length} اختيار</span></div></button>`).join("");scrollTo(0,0)}
+function go(i,keep){cur=i;if(!keep)S={};try{history.replaceState(null,"","#ch"+(i+1))}catch(e){}
+$("home").classList.add("hide");$("quiz").classList.remove("hide");$("qt").textContent="الفصل "+N[i]+": "+C[i][0];
+const [,,T,M]=C[i];
+$("l1").innerHTML=T.map((q,k)=>`<div class="q" id="t${k}"><p class="tx"><b>${k+1}.</b>${q[0]}</p><div class="row"><button class="o" onclick="at(${k},1)">صح</button><button class="o" onclick="at(${k},0)">خطأ</button></div></div>`).join("");
+$("l2").innerHTML=M.map((q,k)=>`<div class="q mc" id="m${k}"><p class="tx"><b>${k+1}.</b>${q[0]}</p>${q[1].map((o,j)=>`<button class="o" onclick="am(${k},${j})">${o}</button>`).join("")}</div>`).join("");
+sc();renderShared();updateHostButtons();
+if(isHost&&peer){sharedStudents={};updateStudent(studentId,studentName);sendToAll(roomSnapshot());renderShared()}
+scrollTo(0,0)}
+function fin(el,ok,msg){const f=document.createElement("div");f.className="fb "+(ok?"g":"b");f.textContent=msg;el.appendChild(f)}
+function at(k,v){if(S["t"+k]!==undefined)return;S["t"+k]=v;const q=C[cur][2][k],el=$("t"+k),b=el.querySelectorAll(".o");b.forEach(x=>x.disabled=true);
+b[q[1]?0:1].classList.add("r");if(v!=q[1])b[v?0:1].classList.add("x");
+if(!peer||resultsRevealed)fin(el,v==q[1],v==q[1]?(q[1]?"إجابة صحيحة.":"إجابة صحيحة. "+q[2]):"الإجابة الصحيحة: "+(q[1]?"صح.":"خطأ. "+q[2]));else fin(el,true,'تم تسجيل إجابتك.');sc();publishAnswer("t",k,v)}
+function am(k,j){if(S["m"+k]!==undefined)return;S["m"+k]=j;const q=C[cur][3][k],el=$("m"+k),b=el.querySelectorAll(".o");b.forEach(x=>x.disabled=true);
+b[q[2]].classList.add("r");if(j!=q[2])b[j].classList.add("x");
+if(!peer||resultsRevealed)fin(el,j==q[2],j==q[2]?"إجابة صحيحة.":"الإجابة الصحيحة: "+q[1][q[2]]);else fin(el,true,'تم تسجيل إجابتك.');sc();publishAnswer("m",k,j)}
+function sc(){const T=C[cur][2],M=C[cur][3];let a=0,b=0,c=0,d=0;
+T.forEach((q,k)=>{if(S["t"+k]!==undefined){c++;if(S["t"+k]==q[1])a++}});
+M.forEach((q,k)=>{if(S["m"+k]!==undefined){d++;if(S["m"+k]==q[2])b++}});
+$("s1").textContent=a+" / "+T.length;$("s2").textContent=b+" / "+M.length;$("tot").textContent="النتيجة "+(a+b)+" / "+(T.length+M.length)}
+$("back").onclick=()=>{try{history.replaceState(null,"","#")}catch(e){}home()};
+$("rst").onclick=()=>go(cur);
+document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>$(b.dataset.j).scrollIntoView({behavior:"smooth"}));
+$('finishRoom').onclick=()=>{if(isHost)showResults()};
+$('nextChapter').onclick=()=>{if(!isHost)return;chapterPos++;resultsRevealed=false;go(roomConfig.chapters[chapterPos]);sendToAll(roomSnapshot())};
+function route(){const m=/^#ch([1-3])$/.exec(location.hash);if(m&&C[m[1]-1])go(m[1]-1);else home()}
+addEventListener("hashchange",()=>{const m=/^#ch([1-3])$/.exec(location.hash);if(m&&C[m[1]-1]&&cur!=m[1]-1)go(m[1]-1);else if(!m&&cur>=0)home()});
+route();
+</script></body></html>
