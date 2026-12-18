@@ -5,53 +5,21 @@
 <meta name="claude:search" content="موقع تدريب تفاعلي شامل على ملخص مقرر تصميم المواقف التعليمية، يدمج نسختين من الأسئلة بلا تكرار. يختار الطالب الفصل (الأول أو الثاني أو الرابع) ثم يحل أسئلة صح وخطأ واختيار من متعدد في صفحة مقسومة إلى جزأين مع تصحيح فوري. يشبه اختبارات المراجعة وبطاقات المذاكرة.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f9;--card:#fff;--ink:#14213d;--mute:#5a6785;--line:#cdd6e8;--acc:#2b59ff;--acc2:#e8eeff;--gold:#ffb703;--ok:#0f9d6a;--okbg:#e2f6ee;--no:#d6334a;--nobg:#fde8ec;--bar:#dde5f6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--ink:#e8eeff;--mute:#9fb0d6;--line:#2b3a5e;--acc:#7c9bff;--acc2:#1f2c52;--gold:#ffc83d;--ok:#3ddc9a;--okbg:#10382b;--no:#ff6b83;--nobg:#42182a;--bar:#1f2b4a}}
-:root[data-theme="dark"]{--bg:#0e1424;--card:#172038;--ink:#e8eeff;--mute:#9fb0d6;--line:#2b3a5e;--acc:#7c9bff;--acc2:#1f2c52;--gold:#ffc83d;--ok:#3ddc9a;--okbg:#10382b;--no:#ff6b83;--nobg:#42182a;--bar:#1f2b4a}
-*{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.8}
-.wrap{max-width:1080px;margin:auto;padding:18px 14px 60px}
-.hide{display:none!important}
-h1{font-size:1.9rem;line-height:1.4;margin:.3em 0 .2em;font-weight:800}
-.lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
-.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
-.ch{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,border-color .15s}
-.ch:hover,.ch:focus-visible{transform:translateY(-3px);border-color:var(--acc);outline:0}
-.ch .url{display:flex;align-items:center;gap:6px;background:var(--bar);padding:6px 10px;direction:ltr;font:600 .78rem/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
-.ch .url i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
-.ch .url b{margin-left:auto;font-weight:600;background:var(--card);padding:2px 8px;border-radius:6px}
-.ch .bd{padding:12px 14px 14px}
-.ch h3{margin:0;font-size:1.15rem;font-weight:800;color:var(--acc)}
-.ch p{margin:2px 0 0;color:var(--mute);font-size:.95rem;line-height:1.6}
-.ch .ct{display:inline-block;margin-top:8px;font-size:.82rem;font-weight:700;background:var(--acc2);color:var(--acc);padding:1px 10px;border-radius:20px}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.top .t{flex:1;min-width:150px;font-weight:800;font-size:1.1rem}
-.btn{font-family:inherit;font-weight:700;font-size:.95rem;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:10px;padding:5px 14px;cursor:pointer}
-.btn:hover,.btn:focus-visible{background:var(--acc);color:var(--bg);outline:0}
-.tot{font-weight:800;color:var(--ink);background:var(--gold);color:#3a2800;padding:2px 12px;border-radius:20px;font-size:.95rem}
-.jump{display:none;gap:8px;margin:10px 0 0}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;align-items:start}
-.win{background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
-.wh{display:flex;align-items:center;gap:8px;background:var(--bar);padding:8px 14px;font-weight:800}
-.wh i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
-.wh span{flex:1;margin-right:4px}
-.wh em{font-style:normal;font-size:.88rem;color:var(--acc);background:var(--card);border-radius:20px;padding:0 10px}
-.q{padding:12px 14px;border-top:1px solid var(--line)}
-.q .tx{margin:0 0 8px;font-weight:500}
-.q .tx b{color:var(--acc);margin-left:4px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.o{font-family:inherit;font-size:.98rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer;text-align:right}
-.mc .o{display:block;width:100%;margin:6px 0}
-.o:hover:not(:disabled),.o:focus-visible{border-color:var(--acc);outline:0}
-.o:disabled{cursor:default}
-.o.r{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
-.o.x{background:var(--nobg);border-color:var(--no)}
-.fb{margin-top:8px;font-size:.93rem;line-height:1.7;padding:7px 11px;border-radius:9px}
-.fb.g{background:var(--okbg)}.fb.b{background:var(--nobg)}
-@media (max-width:820px){.cols{grid-template-columns:1fr}.jump{display:flex}h1{font-size:1.5rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--bg:#f3f6fc;--card:#fff;--ink:#18233d;--mute:#68758f;--line:#dce4f1;--acc:#5a55d6;--acc2:#ecebff;--gold:#ffe08a;--ok:#168565;--okbg:#e5f7f0;--no:#d34a64;--nobg:#fff0f1;--bar:#edf1fb;--soft:#f8f9ff;--shadow:0 12px 34px rgba(36,47,94,.09);--shadow2:0 5px 18px rgba(36,47,94,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101629;--card:#19223a;--ink:#edf1ff;--mute:#a8b4d0;--line:#303d5d;--acc:#a19bff;--acc2:#2a2c55;--gold:#674e16;--ok:#55d6ac;--okbg:#173b35;--no:#ff8092;--nobg:#472333;--bar:#202b48;--soft:#1b2540;--shadow:0 14px 36px rgba(0,0,0,.24);--shadow2:0 5px 18px rgba(0,0,0,.2)}}
+:root[data-theme="dark"]{--bg:#101629;--card:#19223a;--ink:#edf1ff;--mute:#a8b4d0;--line:#303d5d;--acc:#a19bff;--acc2:#2a2c55;--gold:#674e16;--ok:#55d6ac;--okbg:#173b35;--no:#ff8092;--nobg:#472333;--bar:#202b48;--soft:#1b2540;--shadow:0 14px 36px rgba(0,0,0,.24);--shadow2:0 5px 18px rgba(0,0,0,.2)}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:radial-gradient(ellipse at 88% 2%,rgba(129,119,255,.11),transparent 34%),radial-gradient(ellipse at 5% 22%,rgba(53,189,167,.09),transparent 30%),var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:1120px;margin:auto;padding:24px 16px 72px}.hide{display:none!important}h1{font-size:clamp(1.65rem,4vw,2.3rem);line-height:1.35;margin:.3em 0 .25em;font-weight:800;letter-spacing:-.02em}.lead{color:var(--mute);margin:0 0 22px;max-width:64ch}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--acc);font-size:.8rem;font-weight:800;letter-spacing:.02em}.eyebrow:before{content:"";width:8px;height:8px;border-radius:99px;background:linear-gradient(135deg,#6f67ee,#3bc7a2);box-shadow:0 0 0 4px var(--acc2)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}.ch{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow2);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;animation:rise .45s both}.ch:nth-child(2){animation-delay:.06s}.ch:nth-child(3){animation-delay:.12s}.ch:hover,.ch:focus-visible{transform:translateY(-5px);border-color:var(--acc);box-shadow:var(--shadow);outline:0}.ch .url{display:flex;align-items:center;gap:6px;background:linear-gradient(110deg,var(--bar),var(--acc2));padding:8px 12px;direction:ltr;font:600 .78rem/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}.ch .url i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}.ch .url b{margin-left:auto;font-weight:600;background:var(--card);padding:3px 9px;border-radius:8px}.ch .bd{padding:15px 17px 18px}.ch h3{margin:0;font-size:1.18rem;font-weight:800;color:var(--acc)}.ch p{margin:3px 0 0;color:var(--mute);font-size:.95rem;line-height:1.7}.ch .ct{display:inline-block;margin-top:11px;font-size:.82rem;font-weight:800;background:var(--acc2);color:var(--acc);padding:3px 12px;border-radius:30px}
+.room{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 26px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--card),var(--soft));box-shadow:var(--shadow)}.room:after{content:"";position:absolute;z-index:-1;inset:auto -48px -86px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(104,93,236,.16),transparent 70%);pointer-events:none}.roomIntro{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}.roomIntro h2{font-size:1.35rem;line-height:1.35;margin:7px 0 2px}.roomIntro p{margin:0;color:var(--mute)}.roomrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.roomrow> b{font-size:.95rem}.roomrow label{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}.roomrow input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px}.room input,.room select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:8px 12px;min-height:44px;outline:none;transition:border .2s,box-shadow .2s}.room input:focus,.room select:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}.room #studentName{flex:1;min-width:180px}.room #roomCodeInput{width:155px;direction:ltr;text-align:center;letter-spacing:.08em}.roomstatus{color:var(--mute);font-size:.9rem}.roomcode{font-weight:800;color:var(--acc);background:var(--acc2);padding:4px 11px;border-radius:10px;direction:ltr}
+.btn{font-family:inherit;font-weight:800;font-size:.95rem;border:1px solid transparent;background:linear-gradient(125deg,var(--acc),#7972ed);color:#fff;border-radius:12px;padding:8px 15px;min-height:42px;cursor:pointer;box-shadow:0 5px 13px rgba(83,75,208,.18);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}.btn:hover,.btn:focus-visible{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 9px 19px rgba(83,75,208,.27);outline:3px solid var(--acc2);outline-offset:2px}.btn:active{transform:translateY(0) scale(.98)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);padding:11px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;flex-wrap:wrap}.top .t{flex:1;min-width:170px;font-weight:800;font-size:1.05rem}.tot{font-weight:800;color:#392a00;background:linear-gradient(120deg,#ffe08a,#ffd06a);padding:4px 13px;border-radius:999px;font-size:.93rem;white-space:nowrap}.jump{display:none;gap:8px;margin:12px 0 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:16px;align-items:start}.win{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow2)}.wh{display:flex;align-items:center;gap:8px;background:linear-gradient(100deg,var(--bar),var(--soft));padding:11px 15px;font-weight:800}.wh i{width:9px;height:9px;border-radius:50%;background:#d9dff0;display:inline-block}.wh i:first-child{background:#ff7887}.wh i:nth-child(2){background:#ffc85a}.wh i:nth-child(3){background:#47c7a4}.wh span{flex:1;margin-right:4px}.wh em{font-style:normal;font-size:.88rem;color:var(--acc);background:var(--card);border-radius:20px;padding:1px 11px}.q{padding:14px 15px;border-top:1px solid var(--line);transition:background .22s ease}.q:first-child{border-top:0}.q.answered-by-room{background:linear-gradient(110deg,var(--soft),var(--card));animation:softIn .3s ease}.q .tx{margin:0 0 10px;font-weight:600;line-height:1.75}.q .tx b{color:var(--acc);margin-left:5px}.row{display:flex;gap:8px;flex-wrap:wrap}.o{font-family:inherit;font-size:.96rem;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:11px;padding:6px 14px;cursor:pointer;text-align:right;transition:transform .17s,border .17s,background .17s,box-shadow .17s}.mc .o{display:block;width:100%;margin:7px 0;text-align:right}.o:hover:not(:disabled),.o:focus-visible{border-color:var(--acc);background:var(--acc2);transform:translateY(-1px);outline:0}.o:disabled{cursor:default;opacity:.88}.o.r{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.o.x{background:var(--nobg);border-color:var(--no)}.o.selected{outline:2px solid var(--acc);outline-offset:1px}.fb{margin-top:9px;font-size:.92rem;line-height:1.65;padding:8px 12px;border-radius:11px;animation:softIn .25s ease}.fb.g{background:var(--okbg);border-inline-start:4px solid var(--ok)}.fb.b{background:var(--nobg);border-inline-start:4px solid var(--no)}.fb.wait{background:var(--bar);border-inline-start:4px solid var(--acc);color:var(--mute)}
+.shared{margin:16px 0 2px;padding:17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--card),var(--soft));box-shadow:var(--shadow2);animation:softIn .3s ease}.shared-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.shared-head h3{margin:3px 0 0;font-size:1.15rem}.room-progress{white-space:nowrap;color:var(--acc);font-weight:800;background:var(--acc2);border-radius:999px;padding:4px 12px;font-size:.84rem}.student-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px}.studentcard{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;transition:border .18s,box-shadow .18s}.studentcard[open]{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:var(--shadow2)}.studentcard summary{list-style:none;cursor:pointer;padding:11px 13px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.studentcard summary::-webkit-details-marker{display:none}.studentcard summary:after{content:"⌄";margin-inline-start:auto;color:var(--acc);font-weight:900;font-size:1.1rem;transition:transform .18s}.studentcard[open] summary:after{transform:rotate(180deg)}.studentname{font-weight:800;color:var(--ink)}.studentstats{display:flex;gap:5px;flex-wrap:wrap}.statpill{font-size:.76rem;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--bar);color:var(--mute)}.statpill.good{background:var(--okbg);color:var(--ok)}.statpill.bad{background:var(--nobg);color:var(--no)}.statpill.rate{background:var(--acc2);color:var(--acc)}.studentanswers{padding:0 13px 12px}.answerlist{margin:0;padding:0 20px 0 0}.answeritem{padding:9px 0;border-top:1px solid var(--line);font-size:.9rem}.answeritem:first-child{border-top:0}.answeritem .answer-title{font-weight:800}.answeritem.good .answer-title{color:var(--ok)}.answeritem.bad .answer-title{color:var(--no)}.answer-correction{display:block;margin-top:2px;color:var(--mute);font-size:.84rem}.empty-shared{padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--mute);font-size:.91rem}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes softIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.jump{display:flex}.room{padding:17px}.top .t{min-width:130px}.tot{order:2}.top #rst{order:3}.top #nextChapter,.top #finishRoom{order:4}.shared{padding:13px}.student-list{grid-template-columns:1fr}}
+@media(max-width:520px){body{font-size:16px}.wrap{padding:16px 12px 54px}.top{gap:7px}.top .t{flex-basis:100%;order:-1}.top .btn{padding:7px 10px;font-size:.88rem}.tot{font-size:.85rem}.roomrow{gap:8px}.roomrow select{width:100%}.room #studentName{min-width:100%;flex-basis:100%}.room #roomCodeInput{flex:1}.roomIntro{display:block}.q{padding:12px}.wh{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head><body>
 <div class="wrap">
@@ -59,15 +27,14 @@ h1{font-size:1.9rem;line-height:1.4;margin:.3em 0 .2em;font-weight:800}
 <h1>اختبر نفسك في تصميم المواقف التعليمية (النسخة الشاملة)</h1>
 <p class="lead">اختر الفصل لتفتح صفحته. الفصل الثالث ملغي. في كل فصل جزء صح وخطأ وجزء اختر من متعدد، والتصحيح يظهر فور إجابتك.</p>
 <div class="room" id="roomBox">
-  <h2>اختبار جماعي للطلاب</h2>
-  <p>أنشئ غرفة وحدد الفصول وطريقة إظهار الإجابات، ثم شارك الكود مع الطلاب.</p>
+  <div class="roomIntro"><div><span class="eyebrow">تعلّم جماعي مباشر</span><h2>اختبار جماعي للطلاب</h2><p>أنشئ غرفة أو انضم إليها، وتابع الإجابات والتقدم لحظة بلحظة.</p></div></div>
   <div class="roomrow"><b>الفصول التي سيحلها الطلاب:</b>
     <label><input type="checkbox" class="chapterPick" value="0" checked> الأول</label>
     <label><input type="checkbox" class="chapterPick" value="1"> الثاني</label>
     <label><input type="checkbox" class="chapterPick" value="2"> الرابع</label>
   </div>
   <div class="roomrow"><b>إظهار الإجابات:</b>
-    <select id="answerMode" class="room input"><option value="live">إظهار اختيار الطالب فورًا</option><option value="hidden">إظهار أن الطالب أجاب فقط</option></select>
+    <select id="answerMode" class="room input"><option value="live">إظهار النتيجة فورًا للجميع</option><option value="hidden">إظهار أن الطالب أجاب فقط</option></select>
   </div>
   <div class="roomrow">
     <input id="studentName" maxlength="24" placeholder="اسم الطالب" autocomplete="name">
@@ -80,9 +47,9 @@ h1{font-size:1.9rem;line-height:1.4;margin:.3em 0 .2em;font-weight:800}
 <div class="tabs" id="tabs"></div>
 </section>
 <section id="quiz" class="hide">
-<div class="top"><button class="btn" id="back">الفصول</button><div class="t" id="qt"></div><span class="tot" id="tot"></span><button class="btn" id="rst">إعادة</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom">إنهاء وإظهار النتائج</button></div>
+<div class="top"><button class="btn" id="back">الفصول</button><div class="t" id="qt"></div><span class="tot" id="tot"></span><button class="btn" id="rst">إعادة وخلط الأسئلة</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom">إنهاء وإظهار النتائج</button></div>
 <div class="jump"><button class="btn" data-j="p1">صح وخطأ</button><button class="btn" data-j="p2">اختر من متعدد</button></div>
-<div class="shared" id="sharedBox"><h3>إجابات الطلاب في الغرفة</h3><div id="sharedAnswers"><span class="roomstatus">لم تصل إجابات بعد.</span></div></div>
+<div class="shared" id="sharedBox"><div class="shared-head"><div><span class="eyebrow">ملخص مباشر</span><h3>متابعة إجابات الطلاب</h3></div><span id="roomProgress" class="room-progress">لا توجد إجابات بعد</span></div><div id="sharedAnswers"><div class="empty-shared">ستظهر هنا إجابات الطلاب وملخص تقدم كل طالب.</div></div></div>
 <div class="cols">
 <div class="win" id="p1"><div class="wh"><i></i><i></i><i></i><span>صح وخطأ</span><em id="s1"></em></div><div id="l1"></div></div>
 <div class="win" id="p2"><div class="wh"><i></i><i></i><i></i><span>اختر من متعدد</span><em id="s2"></em></div><div id="l2"></div></div>
@@ -108,55 +75,109 @@ function loadPeer(){
   return peerLoading;
 }
 let roomConfig={chapters:[0],mode:'live'}, resultsRevealed=false, chapterPos=0;
+let roomQuestionOrders={}, lockedAnswers={}, resetVersion=0;
 const roomStatus=$('roomStatus'), roomCodeView=$('roomCodeView');
 function setRoomStatus(t){if(roomStatus)roomStatus.textContent=t}
 function makeRoomId(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-function sendToAll(msg){
-  if(!isHost)return;
-  Object.values(window.roomConnections||{}).forEach(c=>{if(c&&c.open)c.send(msg)});
-}
-function roomSnapshot(){return {type:'state',chapter:cur,students:sharedStudents,config:roomConfig,revealed:resultsRevealed}}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function orderFor(ch,type){return roomQuestionOrders[ch]?.[type]||null}
+function questionAt(type,k,ch=cur){const list=type==='t'?C[ch][2]:C[ch][3],order=orderFor(ch,type);return list[order?.[k]??k]}
+function answerKey(type,k){return type+k}
+function roomSnapshot(){return {type:'state',chapter:cur,students:sharedStudents,config:roomConfig,revealed:resultsRevealed,lockedAnswers,orders:roomQuestionOrders,resetVersion}}
+function sendToAll(msg){if(!isHost)return;Object.values(window.roomConnections||{}).forEach(c=>{if(c&&c.open)c.send(msg)})}
 function showRoomCode(code){roomCodeView.textContent='كود الغرفة: '+code;roomCodeView.classList.remove('hide')}
 function updateStudent(id,name){if(!sharedStudents[id])sharedStudents[id]={name:name||'طالب',answers:{}};else if(name)sharedStudents[id].name=name}
+function answerText(type,k,v,ch=cur){const q=questionAt(type,k,ch);return type==='t'?(v?'صح':'خطأ'):q[1][v]}
+function correctionText(type,k,ch=cur){const q=questionAt(type,k,ch);return type==='t'?(q[1]?'صح':'خطأ'+(q[2]?' — '+q[2]:'')):q[1][q[2]]}
+function answerIsCorrect(type,k,v,ch=cur){const q=questionAt(type,k,ch);return type==='t'?Number(v)===q[1]:Number(v)===q[2]}
+function clearFeedback(el){el?.querySelectorAll('.fb').forEach(x=>x.remove())}
+function paintRoomAnswer(msg){
+  if(msg.chapter!==cur)return;
+  const type=msg.answerType,k=Number(msg.question),el=$(type==='t'?'t'+k:'m'+k);if(!el)return;
+  el.classList.add('answered-by-room');clearFeedback(el);
+  const buttons=el.querySelectorAll('.o');buttons.forEach(x=>{x.disabled=true;x.classList.remove('r','x','selected')});
+  const visible=roomConfig.mode==='live'||resultsRevealed;
+  if(visible){
+    const q=questionAt(type,k),correctIndex=type==='t'?(q[1]?0:1):q[2],chosenIndex=type==='t'?(Number(msg.value)?0:1):Number(msg.value);
+    if(buttons[correctIndex])buttons[correctIndex].classList.add('r');
+    if(chosenIndex!==correctIndex&&buttons[chosenIndex])buttons[chosenIndex].classList.add('x');
+    const ok=answerIsCorrect(type,k,msg.value);
+    const detail=ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+escapeHTML(correctionText(type,k));
+    fin(el,ok,`إجابة ${escapeHTML(msg.studentName||'طالب')}: ${ok?'صحيحة':'خاطئة'}. ${detail}`);
+  }else{
+    if(msg.studentId===studentId){const chosenIndex=type==='t'?(Number(msg.value)?0:1):Number(msg.value);if(buttons[chosenIndex])buttons[chosenIndex].classList.add('selected')}
+    fin(el,true,msg.studentId===studentId?'تم تسجيل إجابتك.':'تمت الإجابة عن هذا السؤال؛ لا يمكن الإجابة عليه مرة أخرى.');
+  }
+}
+function syncRoomLocks(){Object.values(lockedAnswers||{}).forEach(msg=>paintRoomAnswer(msg))}
 function publishAnswer(type,k,v){
   if(!peer||!studentId)return;
-  updateStudent(studentId,studentName);
-  sharedStudents[studentId].answers[type+k]=v;
-  const msg={type:'answer',studentId,studentName,answerType:type,question:k,value:v};
-  if(isHost){sendToAll(msg);renderShared()}else if(hostConn&&hostConn.open)hostConn.send(msg);
+  const key=answerKey(type,k);if(lockedAnswers[key])return;
+  const msg={type:'answer',chapter:cur,studentId,studentName,answerType:type,question:k,value:v};
+  receiveAnswer(msg,false);
+  if(isHost)sendToAll(msg);else if(hostConn&&hostConn.open)hostConn.send(msg);
 }
-function receiveAnswer(msg){
-  updateStudent(msg.studentId,msg.studentName);
-  sharedStudents[msg.studentId].answers[msg.answerType+msg.question]=msg.value;
-  renderShared();
-  if(isHost)sendToAll(msg);
+function receiveAnswer(msg,broadcast=true){
+  if(!msg||typeof msg.chapter!=='number'||msg.chapter!==cur||!['t','m'].includes(msg.answerType))return false;
+  const k=Number(msg.question),type=msg.answerType,q=type==='t'?questionAt(type,k):questionAt(type,k);if(!Number.isInteger(k)||!q)return false;
+  const key=answerKey(type,k),previous=lockedAnswers[key];
+  if(previous){
+    if(isHost&&previous.studentId!==msg.studentId){const conn=window.roomConnections?.[msg.studentId];if(conn?.open)conn.send({type:'answerRejected',chapter:cur,answer:previous})}
+    return false;
+  }
+  const accepted={...msg,question:k,value:Number(msg.value)};
+  lockedAnswers[key]=accepted;
+  updateStudent(accepted.studentId,accepted.studentName);
+  sharedStudents[accepted.studentId].answers[key]=accepted.value;
+  renderShared();paintRoomAnswer(accepted);
+  if(isHost&&broadcast)sendToAll(accepted);
+  return true;
 }
-function answerText(type,k,v){
-  const q=type==='t'?C[cur][2][k]:C[cur][3][k];
-  return type==='t'?(v?'صح':'خطأ'):q[1][v];
+function receiveRoomState(msg){
+  roomConfig=msg.config||roomConfig;resultsRevealed=!!msg.revealed;
+  if(msg.orders)roomQuestionOrders=msg.orders;
+  const changedReset=typeof msg.resetVersion==='number'&&msg.resetVersion!==resetVersion;
+  if(typeof msg.resetVersion==='number')resetVersion=msg.resetVersion;
+  const nextChapter=typeof msg.chapter==='number'?msg.chapter:cur;
+  const changedChapter=nextChapter!==cur;
+  sharedStudents=msg.students||{};lockedAnswers=msg.lockedAnswers||{};
+  if(nextChapter>=0&&(changedChapter||changedReset))S={};
+  if(nextChapter>=0&&(changedChapter||changedReset))go(nextChapter,true);
+  renderShared();syncRoomLocks();updateHostButtons();
 }
 function renderShared(){
   const box=$('sharedAnswers');if(!box)return;
-  const entries=Object.values(sharedStudents);
-  if(!entries.length){box.innerHTML='<span class="roomstatus">لم تصل إجابات بعد.</span>';return}
-  box.innerHTML=entries.map(st=>{
-    const arr=Object.entries(st.answers||{}).map(([key,val])=>{
-      const type=key[0], k=Number(key.slice(1));
-      const shown=(roomConfig.mode==='live'||resultsRevealed)?answerText(type,k,val):'تم تسجيل الإجابة';
-      return `<div class="answerline">${type==='t'?'صح/خطأ':'اختيار'} ${k+1}: <b>${shown}</b></div>`
+  const entries=Object.entries(sharedStudents||{}),progress=$('roomProgress');
+  const totalAnswers=entries.reduce((n,[,st])=>n+Object.keys(st.answers||{}).length,0);
+  if(progress)progress.textContent=totalAnswers?`${totalAnswers} إجابة مسجلة`:'لا توجد إجابات بعد';
+  if(!entries.length){box.innerHTML='<div class="empty-shared">ستظهر هنا إجابات الطلاب وملخص تقدم كل طالب.</div>';return}
+  const reveal=roomConfig.mode==='live'||resultsRevealed;
+  box.innerHTML='<div class="student-list">'+entries.map(([id,st])=>{
+    const answers=Object.entries(st.answers||{}).map(([key,val])=>({key,type:key[0],k:Number(key.slice(1)),val:Number(val)})).filter(x=>x.type==='t'||x.type==='m').sort((a,b)=>a.type.localeCompare(b.type)||a.k-b.k);
+    let correct=0,wrong=0;
+    if(reveal)answers.forEach(a=>answerIsCorrect(a.type,a.k,a.val)?correct++:wrong++);
+    const percentage=reveal&&answers.length?Math.round(correct/answers.length*100):0;
+    const stat=reveal?`<span class="statpill good">صحيح ${correct}</span><span class="statpill bad">خطأ ${wrong}</span><span class="statpill rate">${answers.length?percentage+'%':'—'}</span>`:'<span class="statpill">التصحيح بعد الإنهاء</span>';
+    const lines=answers.map(a=>{
+      const ok=answerIsCorrect(a.type,a.k,a.val),shown=answerText(a.type,a.k,a.val),kind=a.type==='t'?'صح/خطأ':'اختيار من متعدد';
+      const state=reveal?(ok?'صحيحة':'خاطئة'):'تمت الإجابة';
+      const correction=reveal&&!ok?`<span class="answer-correction">الإجابة الصحيحة: ${escapeHTML(correctionText(a.type,a.k))}</span>`:'';
+      return `<li class="answeritem ${reveal?(ok?'good':'bad'):''}"><span class="answer-title">السؤال ${a.k+1} · ${kind}: ${reveal?escapeHTML(shown):'تم تسجيل الإجابة'} — ${state}</span>${correction}</li>`;
     }).join('');
-    return `<div class="studentcard"><span class="studentname">${st.name||'طالب'}</span>${arr||'<div class="answerline">لم يجب بعد</div>'}</div>`
-  }).join('');
+    return `<details class="studentcard"><summary><span class="studentname">${escapeHTML(st.name||'طالب')}</span><span class="studentstats"><span class="statpill">أجاب ${answers.length}</span>${stat}</span></summary><div class="studentanswers">${answers.length?`<ol class="answerlist">${lines}</ol>`:'<div class="empty-shared">لم يجب عن أي سؤال بعد.</div>'}</div></details>`;
+  }).join('')+'</div>';
 }
 function showResults(){
   resultsRevealed=true;
-  if(isHost){sendToAll({type:'reveal',students:sharedStudents});}
-  renderShared();
-  // عرض التصحيح والنتيجة محليًا بعد الإنهاء فقط
+  if(isHost)sendToAll({type:'reveal',students:sharedStudents,lockedAnswers,orders:roomQuestionOrders,resetVersion});
+  renderShared();syncRoomLocks();
   document.querySelectorAll('.fb').forEach(x=>x.remove());
-  const T=C[cur][2],M=C[cur][3];
-  T.forEach((q,k)=>{if(S['t'+k]!==undefined){const el=$('t'+k);fin(el,S['t'+k]==q[1],S['t'+k]==q[1]?'إجابة صحيحة.':'الإجابة الصحيحة: '+(q[1]?'صح.':'خطأ. '+q[2]))}});
-  M.forEach((q,k)=>{if(S['m'+k]!==undefined){const el=$('m'+k);fin(el,S['m'+k]==q[2],S['m'+k]==q[2]?'إجابة صحيحة.':'الإجابة الصحيحة: '+q[1][q[2]])}});
+  if(peer){syncRoomLocks();}
+  else{
+    const T=C[cur][2],M=C[cur][3];
+    T.forEach((q,k)=>{if(S['t'+k]!==undefined){const el=$('t'+k);fin(el,S['t'+k]==q[1],S['t'+k]==q[1]?'إجابة صحيحة.':'الإجابة الصحيحة: '+(q[1]?'صح.':'خطأ. '+q[2]))}});
+    M.forEach((q,k)=>{if(S['m'+k]!==undefined){const el=$('m'+k);fin(el,S['m'+k]==q[2],S['m'+k]==q[2]?'إجابة صحيحة.':'الإجابة الصحيحة: '+q[1][q[2]])}});
+  }
   sc();
 }
 function setRoomConfigFromForm(){
@@ -167,6 +188,8 @@ function setRoomConfigFromForm(){
 function updateHostButtons(){
   $('nextChapter').classList.toggle('hide',!(isHost&&roomConfig.chapters.length>chapterPos+1));
   $('finishRoom').classList.toggle('hide',!(isHost&&peer));
+  $('rst').classList.toggle('hide',!!peer&&!isHost);
+  $('rst').textContent=peer?'إعادة تعيين وخلط الأسئلة':'إعادة وخلط الأسئلة';
 }
 function setupPeerEvents(){
   peer.on('open',id=>{studentId=id;updateStudent(id,studentName);setRoomStatus(isHost?'الغرفة مفتوحة ويمكن للطلاب الانضمام.':'تم الاتصال بالغرفة.');renderShared()});
@@ -175,10 +198,10 @@ function setupPeerEvents(){
     (window.roomConnections||(window.roomConnections={}))[conn.peer]=conn;
     conn.on('open',()=>conn.send(roomSnapshot()));
     conn.on('data',msg=>{
-      if(msg.type==='join'){updateStudent(msg.studentId,msg.studentName);sendToAll(roomSnapshot());renderShared()}
-      if(msg.type==='answer')receiveAnswer(msg);
+      if(msg.type==='join'){updateStudent(msg.studentId,msg.studentName);conn.send(roomSnapshot());renderShared()}
+      if(msg.type==='answer')receiveAnswer(msg,true);
     });
-    conn.on('close',()=>{delete window.roomConnections[conn.peer];delete sharedStudents[conn.peer];sendToAll({type:'state',chapter:cur,students:sharedStudents});renderShared()});
+    conn.on('close',()=>{delete window.roomConnections[conn.peer];delete sharedStudents[conn.peer];renderShared()});
   });
   peer.on('error',e=>setRoomStatus('تعذر الاتصال: '+(e.type||'خطأ في الشبكة')));
 }
@@ -186,42 +209,60 @@ $('createRoom').onclick=()=>{
   studentName=($('studentName').value||'طالب').trim();
   if(!studentName){setRoomStatus('اكتب اسم الطالب أولًا');return}
   if(!setRoomConfigFromForm())return;
-  roomId=makeRoomId();isHost=true;resultsRevealed=false;window.roomConnections={};setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer(roomId);showRoomCode(roomId);setupPeerEvents()}).catch(e=>setRoomStatus(e.message));
+  roomId=makeRoomId();isHost=true;resultsRevealed=false;lockedAnswers={};roomQuestionOrders={};resetVersion=0;sharedStudents={};window.roomConnections={};setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer(roomId);showRoomCode(roomId);setupPeerEvents()}).catch(e=>setRoomStatus(e.message));
 };
 $('joinRoom').onclick=()=>{
   studentName=($('studentName').value||'طالب').trim();roomId=($('roomCodeInput').value||'').trim().toUpperCase();
   if(!studentName||!roomId){setRoomStatus('اكتب اسم الطالب وكود الغرفة');return}
   isHost=false;resultsRevealed=false;setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer();setupPeerEvents();
   peer.on('open',()=>{hostConn=peer.connect(roomId,{reliable:true});hostConn.on('open',()=>{hostConn.send({type:'join',studentId:peer.id,studentName});setRoomStatus('جارٍ الانضمام إلى الغرفة...')});hostConn.on('data',msg=>{
-    if(msg.type==='state'){roomConfig=msg.config||roomConfig;resultsRevealed=!!msg.revealed;if(typeof msg.chapter==='number'&&msg.chapter>=0){go(msg.chapter,true)}sharedStudents=msg.students||{};renderShared();updateHostButtons()}
-    if(msg.type==='answer')receiveAnswer(msg);
-    if(msg.type==='reveal'){sharedStudents=msg.students||sharedStudents;resultsRevealed=true;showResults()}
+    if(msg.type==='state')receiveRoomState(msg);
+    if(msg.type==='answer')receiveAnswer(msg,false);
+    if(msg.type==='answerRejected'){
+      const rejected=msg.answer,key=answerKey(rejected.answerType,rejected.question);
+      delete S[key];lockedAnswers[key]=rejected;updateStudent(rejected.studentId,rejected.studentName);sharedStudents[rejected.studentId].answers[key]=Number(rejected.value);renderShared();paintRoomAnswer(rejected);setRoomStatus('سبقك طالب آخر إلى هذا السؤال.');sc();
+    }
+    if(msg.type==='reveal'){sharedStudents=msg.students||sharedStudents;lockedAnswers=msg.lockedAnswers||lockedAnswers;if(msg.orders)roomQuestionOrders=msg.orders;resultsRevealed=true;renderShared();showResults()}
   });hostConn.on('close',()=>setRoomStatus('انقطع الاتصال بالغرفة'))});
   }).catch(e=>setRoomStatus(e.message));
 };
 function home(){cur=-1;$("quiz").classList.add("hide");$("home").classList.remove("hide");
 $("tabs").innerHTML=C.map((c,i)=>`<button class="ch" onclick="go(${i})"><div class="url"><i></i><i></i><i></i><b>chapter-${c[4]}.html</b></div><div class="bd"><h3>الفصل ${N[i]}</h3><b>${c[0]}</b><p>${c[1]}</p><span class="ct">${c[2].length} صح وخطأ + ${c[3].length} اختيار</span></div></button>`).join("");scrollTo(0,0)}
-function go(i,keep){cur=i;if(!keep)S={};try{history.replaceState(null,"","#ch"+(i+1))}catch(e){}
+function go(i,keep){
+cur=i;if(!keep)S={};try{history.replaceState(null,"","#ch"+(i+1))}catch(e){}
 $("home").classList.add("hide");$("quiz").classList.remove("hide");$("qt").textContent="الفصل "+N[i]+": "+C[i][0];
-const [,,T,M]=C[i];
-$("l1").innerHTML=T.map((q,k)=>`<div class="q" id="t${k}"><p class="tx"><b>${k+1}.</b>${q[0]}</p><div class="row"><button class="o" onclick="at(${k},1)">صح</button><button class="o" onclick="at(${k},0)">خطأ</button></div></div>`).join("");
-$("l2").innerHTML=M.map((q,k)=>`<div class="q mc" id="m${k}"><p class="tx"><b>${k+1}.</b>${q[0]}</p>${q[1].map((o,j)=>`<button class="o" onclick="am(${k},${j})">${o}</button>`).join("")}</div>`).join("");
-sc();renderShared();updateHostButtons();
-if(isHost&&peer){sharedStudents={};updateStudent(studentId,studentName);sendToAll(roomSnapshot());renderShared()}
+const T=C[i][2],M=C[i][3];
+$("l1").innerHTML=T.map((q,k)=>{const actual=questionAt('t',k,i);return `<div class="q" id="t${k}"><p class="tx"><b>${k+1}.</b>${actual[0]}</p><div class="row"><button class="o" onclick="at(${k},1)">صح</button><button class="o" onclick="at(${k},0)">خطأ</button></div></div>`}).join("");
+$("l2").innerHTML=M.map((q,k)=>{const actual=questionAt('m',k,i);return `<div class="q mc" id="m${k}"><p class="tx"><b>${k+1}.</b>${actual[0]}</p>${actual[1].map((o,j)=>`<button class="o" onclick="am(${k},${j})">${o}</button>`).join("")}</div>`}).join("");
+sc();renderShared();updateHostButtons();syncRoomLocks();
+if(isHost&&peer){sharedStudents={};lockedAnswers={};updateStudent(studentId,studentName);sendToAll(roomSnapshot());renderShared()}
 scrollTo(0,0)}
-function fin(el,ok,msg){const f=document.createElement("div");f.className="fb "+(ok?"g":"b");f.textContent=msg;el.appendChild(f)}
-function at(k,v){if(S["t"+k]!==undefined)return;S["t"+k]=v;const q=C[cur][2][k],el=$("t"+k),b=el.querySelectorAll(".o");b.forEach(x=>x.disabled=true);
-b[q[1]?0:1].classList.add("r");if(v!=q[1])b[v?0:1].classList.add("x");
-if(!peer||resultsRevealed)fin(el,v==q[1],v==q[1]?(q[1]?"إجابة صحيحة.":"إجابة صحيحة. "+q[2]):"الإجابة الصحيحة: "+(q[1]?"صح.":"خطأ. "+q[2]));else fin(el,true,'تم تسجيل إجابتك.');sc();publishAnswer("t",k,v)}
-function am(k,j){if(S["m"+k]!==undefined)return;S["m"+k]=j;const q=C[cur][3][k],el=$("m"+k),b=el.querySelectorAll(".o");b.forEach(x=>x.disabled=true);
-b[q[2]].classList.add("r");if(j!=q[2])b[j].classList.add("x");
-if(!peer||resultsRevealed)fin(el,j==q[2],j==q[2]?"إجابة صحيحة.":"الإجابة الصحيحة: "+q[1][q[2]]);else fin(el,true,'تم تسجيل إجابتك.');sc();publishAnswer("m",k,j)}
+function fin(el,ok,msg){if(!el)return;clearFeedback(el);const f=document.createElement("div");f.className="fb "+(ok?"g":"b");f.textContent=msg;el.appendChild(f)}
+function at(k,v){const key='t'+k;if(S[key]!==undefined||lockedAnswers[key])return;S[key]=v;const q=questionAt('t',k),el=$('t'+k);el.querySelectorAll('.o').forEach(x=>x.disabled=true);
+if(peer){const own={chapter:cur,studentId,studentName,answerType:'t',question:k,value:v};if(roomConfig.mode==='live'){const buttons=el.querySelectorAll('.o');buttons[q[1]?0:1].classList.add('r');if(v!=q[1])buttons[v?0:1].classList.add('x');fin(el,v==q[1],v==q[1]?'إجابة صحيحة.':'الإجابة الصحيحة: '+(q[1]?'صح.':'خطأ. '+q[2]))}else{el.querySelectorAll('.o')[v?0:1].classList.add('selected');fin(el,true,'تم تسجيل إجابتك.')}publishAnswer('t',k,v)}
+else{const b=el.querySelectorAll('.o');b[q[1]?0:1].classList.add('r');if(v!=q[1])b[v?0:1].classList.add('x');fin(el,v==q[1],v==q[1]?(q[1]?'إجابة صحيحة.':'إجابة صحيحة. '+q[2]):'الإجابة الصحيحة: '+(q[1]?'صح.':'خطأ. '+q[2]))}
+sc()}
+function am(k,j){const key='m'+k;if(S[key]!==undefined||lockedAnswers[key])return;S[key]=j;const q=questionAt('m',k),el=$('m'+k);el.querySelectorAll('.o').forEach(x=>x.disabled=true);
+if(peer){if(roomConfig.mode==='live'){const b=el.querySelectorAll('.o');b[q[2]].classList.add('r');if(j!=q[2])b[j].classList.add('x');fin(el,j==q[2],j==q[2]?'إجابة صحيحة.':'الإجابة الصحيحة: '+q[1][q[2]])}else{el.querySelectorAll('.o')[j].classList.add('selected');fin(el,true,'تم تسجيل إجابتك.')}publishAnswer('m',k,j)}
+else{const b=el.querySelectorAll('.o');b[q[2]].classList.add('r');if(j!=q[2])b[j].classList.add('x');fin(el,j==q[2],j==q[2]?'إجابة صحيحة.':'الإجابة الصحيحة: '+q[1][q[2]])}
+sc()}
 function sc(){const T=C[cur][2],M=C[cur][3];let a=0,b=0,c=0,d=0;
-T.forEach((q,k)=>{if(S["t"+k]!==undefined){c++;if(S["t"+k]==q[1])a++}});
-M.forEach((q,k)=>{if(S["m"+k]!==undefined){d++;if(S["m"+k]==q[2])b++}});
+T.forEach((q,k)=>{const actual=questionAt('t',k);if(S["t"+k]!==undefined){c++;if(S["t"+k]==actual[1])a++}});
+M.forEach((q,k)=>{const actual=questionAt('m',k);if(S["m"+k]!==undefined){d++;if(S["m"+k]==actual[2])b++}});
 $("s1").textContent=a+" / "+T.length;$("s2").textContent=b+" / "+M.length;$("tot").textContent="النتيجة "+(a+b)+" / "+(T.length+M.length)}
 $("back").onclick=()=>{try{history.replaceState(null,"","#")}catch(e){}home()};
-$("rst").onclick=()=>go(cur);
+function shuffledOrder(length){const a=Array.from({length},(_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function resetQuiz(){
+  if(peer&&!isHost)return;
+  if(peer){
+    resetVersion++;resultsRevealed=false;lockedAnswers={};sharedStudents={};
+    roomConfig.chapters.forEach(ch=>roomQuestionOrders[ch]={t:shuffledOrder(C[ch][2].length),m:shuffledOrder(C[ch][3].length)});
+    S={};go(cur,true);
+  }else{
+    roomQuestionOrders[cur]={t:shuffledOrder(C[cur][2].length),m:shuffledOrder(C[cur][3].length)};S={};go(cur,true);
+  }
+}
+$('rst').onclick=resetQuiz;
 document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>$(b.dataset.j).scrollIntoView({behavior:"smooth"}));
 $('finishRoom').onclick=()=>{if(isHost)showResults()};
 $('nextChapter').onclick=()=>{if(!isHost)return;chapterPos++;resultsRevealed=false;go(roomConfig.chapters[chapterPos]);sendToAll(roomSnapshot())};
