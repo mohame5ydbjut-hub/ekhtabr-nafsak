@@ -20,6 +20,30 @@ body{margin:0;background:radial-gradient(ellipse at 88% 2%,rgba(129,119,255,.11)
 @media(max-width:820px){.cols{grid-template-columns:1fr}.jump{display:flex}.room{padding:17px}.top .t{min-width:130px}.tot{order:2}.top #rst{order:3}.top #nextChapter,.top #finishRoom{order:4}.shared{padding:13px}.student-list{grid-template-columns:1fr}}
 @media(max-width:520px){body{font-size:16px}.wrap{padding:16px 12px 54px}.top{gap:7px}.top .t{flex-basis:100%;order:-1}.top .btn{padding:7px 10px;font-size:.88rem}.tot{font-size:.85rem}.roomrow{gap:8px}.roomrow select{width:100%}.room #studentName{min-width:100%;flex-basis:100%}.room #roomCodeInput{flex:1}.roomIntro{display:block}.q{padding:12px}.wh{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+:root{--bg:#faf4e9;--card:#fffdf8;--ink:#293b36;--mute:#6c7972;--line:#e4d9c9;--acc:#b85c3d;--acc2:#f6e4d9;--gold:#f1bd70;--ok:#24855b;--okbg:#e4f2e8;--no:#b8464a;--nobg:#fae7e2;--bar:#eee6d8;--soft:#fdf8f0;--shadow:0 12px 34px rgba(67,48,35,.11);--shadow2:0 5px 18px rgba(67,48,35,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14211e;--card:#1d302b;--ink:#edf6ef;--mute:#acbeb2;--line:#334c43;--acc:#f08c67;--acc2:#423027;--gold:#7d5928;--ok:#67c98a;--okbg:#1f422f;--no:#ff8e7e;--nobg:#4b2a2a;--bar:#273a33;--soft:#20322d;--shadow:0 14px 36px rgba(0,0,0,.27);--shadow2:0 5px 18px rgba(0,0,0,.22)}}
+:root[data-theme="dark"]{--bg:#14211e;--card:#1d302b;--ink:#edf6ef;--mute:#acbeb2;--line:#334c43;--acc:#f08c67;--acc2:#423027;--gold:#7d5928;--ok:#67c98a;--okbg:#1f422f;--no:#ff8e7e;--nobg:#4b2a2a;--bar:#273a33;--soft:#20322d;--shadow:0 14px 36px rgba(0,0,0,.27);--shadow2:0 5px 18px rgba(0,0,0,.22)}
+body{background:radial-gradient(ellipse at 88% 2%,rgba(196,99,64,.12),transparent 34%),radial-gradient(ellipse at 5% 22%,rgba(70,143,112,.10),transparent 30%),var(--bg)}
+.eyebrow:before{background:linear-gradient(135deg,var(--acc),#579477);box-shadow:0 0 0 4px var(--acc2)}
+.room:after{background:radial-gradient(circle,rgba(196,99,64,.17),transparent 70%)}
+.btn{background:linear-gradient(125deg,var(--acc),#d77c53);box-shadow:0 5px 13px rgba(166,83,54,.20)}
+.btn:hover,.btn:focus-visible{box-shadow:0 9px 19px rgba(166,83,54,.28)}
+.tot{color:#49341d;background:linear-gradient(120deg,#f4cb80,#edab61)}
+.room-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 8px}
+.room-choice{min-height:50px}
+.btn.room-choice.alt,.btn.alt{background:var(--card);color:var(--acc);border:1.5px solid var(--line);box-shadow:none}
+.btn.room-choice.alt:hover,.btn.alt:hover{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
+.btn.room-choice.active{background:linear-gradient(125deg,var(--acc),#d77c53);color:#fff;border-color:transparent;box-shadow:0 5px 13px rgba(166,83,54,.20)}
+.room-panel{padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:var(--soft);margin-top:12px;animation:softIn .25s ease}
+.room-panel h3{margin:0 0 10px;font-size:1.08rem}
+.roomfield{display:grid;gap:3px;flex:1;min-width:210px;font-weight:700}
+.roomfield small{font-weight:500;color:var(--mute)}
+.roomfield input{width:100%}
+.room-status-row{align-items:center}
+#copyRoomCode{white-space:nowrap}
+button:disabled{opacity:.62;cursor:wait;filter:none;transform:none}
+@media(max-width:520px){.room-actions{gap:8px}.room-choice{padding:8px 9px;font-size:.88rem}.room-panel{padding:13px}.roomfield{min-width:100%;flex-basis:100%}.room-panel .roomrow>.btn{width:100%}.room-status-row{align-items:flex-start}.room-status-row>*{max-width:100%}}
 </style>
 </head><body>
 <div class="wrap">
@@ -28,26 +52,39 @@ body{margin:0;background:radial-gradient(ellipse at 88% 2%,rgba(129,119,255,.11)
 <p class="lead">اختر الفصل لتفتح صفحته. الفصل الثالث ملغي. في كل فصل جزء صح وخطأ وجزء اختر من متعدد، والتصحيح يظهر فور إجابتك.</p>
 <div class="room" id="roomBox">
   <div class="roomIntro"><div><span class="eyebrow">تعلّم جماعي مباشر</span><h2>اختبار جماعي للطلاب</h2><p>أنشئ غرفة أو انضم إليها، وتابع الإجابات والتقدم لحظة بلحظة.</p></div></div>
-  <div class="roomrow"><b>الفصول التي سيحلها الطلاب:</b>
-    <label><input type="checkbox" class="chapterPick" value="0" checked> الأول</label>
-    <label><input type="checkbox" class="chapterPick" value="1"> الثاني</label>
-    <label><input type="checkbox" class="chapterPick" value="2"> الرابع</label>
+  <div class="room-actions" role="group" aria-label="خيارات الغرفة">
+    <button class="btn room-choice" id="chooseCreate" type="button" aria-expanded="false" aria-controls="createPanel">إنشاء غرفة</button>
+    <button class="btn room-choice alt" id="chooseJoin" type="button" aria-expanded="false" aria-controls="joinPanel">الانضمام إلى غرفة</button>
   </div>
-  <div class="roomrow"><b>إظهار الإجابات:</b>
-    <select id="answerMode" class="room input"><option value="live">إظهار النتيجة فورًا للجميع</option><option value="hidden">إظهار أن الطالب أجاب فقط</option></select>
-  </div>
-  <div class="roomrow">
-    <input id="studentName" maxlength="24" placeholder="اسم الطالب" autocomplete="name">
-    <button class="btn" id="createRoom">إنشاء غرفة</button>
-    <input id="roomCodeInput" maxlength="12" placeholder="كود الغرفة">
-    <button class="btn" id="joinRoom">انضمام</button>
-  </div>
-  <div class="roomrow"><span id="roomStatus" class="roomstatus">غير متصل بغرفة</span><span id="roomCodeView" class="roomcode hide"></span></div>
+  <section id="createPanel" class="room-panel hide" aria-labelledby="createTitle">
+    <h3 id="createTitle">إعداد غرفة جديدة</h3>
+    <div class="roomrow"><b>الفصول التي سيحلها الطلاب:</b>
+      <label><input type="checkbox" class="chapterPick" value="0" checked> الأول</label>
+      <label><input type="checkbox" class="chapterPick" value="1"> الثاني</label>
+      <label><input type="checkbox" class="chapterPick" value="2"> الرابع</label>
+    </div>
+    <div class="roomrow"><b>إظهار الإجابات:</b>
+      <select id="answerMode" class="room input"><option value="live">إظهار النتيجة فورًا للجميع</option><option value="hidden">إظهار أن الطالب أجاب فقط</option></select>
+    </div>
+    <div class="roomrow">
+      <label class="roomfield" for="hostName"><span>اسم المسؤول <small>(مطلوب)</small></span><input id="hostName" maxlength="24" placeholder="اكتب اسم المسؤول" autocomplete="name" required></label>
+      <button class="btn" id="createRoom" type="button">إنشاء الغرفة</button>
+    </div>
+  </section>
+  <section id="joinPanel" class="room-panel hide" aria-labelledby="joinTitle">
+    <h3 id="joinTitle">الانضمام إلى غرفة</h3>
+    <div class="roomrow">
+      <label class="roomfield" for="joinName"><span>اسم الطالب <small>(مطلوب)</small></span><input id="joinName" maxlength="24" placeholder="اكتب اسمك" autocomplete="name" required></label>
+      <label class="roomfield" for="roomCodeInput"><span>كود الانضمام <small>(مطلوب)</small></span><input id="roomCodeInput" maxlength="12" placeholder="أدخل كود الغرفة" autocomplete="off" required></label>
+      <button class="btn" id="joinRoom" type="button">انضمام</button>
+    </div>
+  </section>
+  <div class="roomrow room-status-row"><span id="roomStatus" class="roomstatus">غير متصل بغرفة</span><span id="roomCodeView" class="roomcode hide" aria-live="polite"></span><button class="btn alt hide" id="copyRoomCode" type="button">نسخ كود الانضمام</button></div>
 </div>
 <div class="tabs" id="tabs"></div>
 </section>
 <section id="quiz" class="hide">
-<div class="top"><button class="btn" id="back">الفصول</button><div class="t" id="qt"></div><span class="tot" id="tot"></span><button class="btn" id="rst">إعادة وخلط الأسئلة</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom">إنهاء وإظهار النتائج</button></div>
+<div class="top"><button class="btn" id="back">الصفحة الرئيسية</button><div class="t" id="qt"></div><span class="tot" id="tot"></span><button class="btn" id="rst">إعادة وخلط الأسئلة</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom">إنهاء وإظهار النتائج</button></div>
 <div class="jump"><button class="btn" data-j="p1">صح وخطأ</button><button class="btn" data-j="p2">اختر من متعدد</button></div>
 <div class="shared" id="sharedBox"><div class="shared-head"><div><span class="eyebrow">ملخص مباشر</span><h3>متابعة إجابات الطلاب</h3></div><span id="roomProgress" class="room-progress">لا توجد إجابات بعد</span></div><div id="sharedAnswers"><div class="empty-shared">ستظهر هنا إجابات الطلاب وملخص تقدم كل طالب.</div></div></div>
 <div class="cols">
@@ -85,7 +122,7 @@ function questionAt(type,k,ch=cur){const list=type==='t'?C[ch][2]:C[ch][3],order
 function answerKey(type,k){return type+k}
 function roomSnapshot(){return {type:'state',chapter:cur,students:sharedStudents,config:roomConfig,revealed:resultsRevealed,lockedAnswers,orders:roomQuestionOrders,resetVersion}}
 function sendToAll(msg){if(!isHost)return;Object.values(window.roomConnections||{}).forEach(c=>{if(c&&c.open)c.send(msg)})}
-function showRoomCode(code){roomCodeView.textContent='كود الغرفة: '+code;roomCodeView.classList.remove('hide')}
+function showRoomCode(code){roomCodeView.textContent='كود الغرفة: '+code;roomCodeView.classList.remove('hide');$('copyRoomCode').classList.remove('hide')}
 function updateStudent(id,name){if(!sharedStudents[id])sharedStudents[id]={name:name||'طالب',answers:{}};else if(name)sharedStudents[id].name=name}
 function answerText(type,k,v,ch=cur){const q=questionAt(type,k,ch);return type==='t'?(v?'صح':'خطأ'):q[1][v]}
 function correctionText(type,k,ch=cur){const q=questionAt(type,k,ch);return type==='t'?(q[1]?'صح':'خطأ'+(q[2]?' — '+q[2]:'')):q[1][q[2]]}
@@ -205,15 +242,39 @@ function setupPeerEvents(){
   });
   peer.on('error',e=>setRoomStatus('تعذر الاتصال: '+(e.type||'خطأ في الشبكة')));
 }
+function selectRoomPanel(mode){
+  const creating=mode==='create';
+  $('createPanel').classList.toggle('hide',!creating);
+  $('joinPanel').classList.toggle('hide',creating);
+  $('chooseCreate').classList.toggle('active',creating);
+  $('chooseJoin').classList.toggle('active',!creating);
+  $('chooseCreate').setAttribute('aria-expanded',String(creating));
+  $('chooseJoin').setAttribute('aria-expanded',String(!creating));
+  if(creating)$('hostName').focus({preventScroll:true});else $('joinName').focus({preventScroll:true});
+}
+$('chooseCreate').onclick=()=>selectRoomPanel('create');
+$('chooseJoin').onclick=()=>selectRoomPanel('join');
+$('copyRoomCode').onclick=async()=>{
+  const btn=$('copyRoomCode'),original='نسخ كود الانضمام',code=roomId||roomCodeView.textContent.replace(/^كود الغرفة:\s*/,'');
+  try{
+    if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(code);
+    else{
+      const field=document.createElement('textarea');field.value=code;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+      const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy failed');
+    }
+    btn.textContent='تم النسخ';setRoomStatus('تم نسخ كود الانضمام.');setTimeout(()=>btn.textContent=original,1600);
+  }catch(e){setRoomStatus('تعذر النسخ تلقائيًا؛ يمكنك تحديد الكود ونسخه يدويًا.');}
+};
 $('createRoom').onclick=()=>{
-  studentName=($('studentName').value||'طالب').trim();
-  if(!studentName){setRoomStatus('اكتب اسم الطالب أولًا');return}
+  studentName=$('hostName').value.trim();
+  if(!studentName){$('hostName').focus();setRoomStatus('اسم المسؤول مطلوب لإنشاء الغرفة');return}
   if(!setRoomConfigFromForm())return;
   roomId=makeRoomId();isHost=true;resultsRevealed=false;lockedAnswers={};roomQuestionOrders={};resetVersion=0;sharedStudents={};window.roomConnections={};setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer(roomId);showRoomCode(roomId);setupPeerEvents()}).catch(e=>setRoomStatus(e.message));
 };
 $('joinRoom').onclick=()=>{
-  studentName=($('studentName').value||'طالب').trim();roomId=($('roomCodeInput').value||'').trim().toUpperCase();
-  if(!studentName||!roomId){setRoomStatus('اكتب اسم الطالب وكود الغرفة');return}
+  studentName=$('joinName').value.trim();roomId=$('roomCodeInput').value.trim().toUpperCase();
+  if(!studentName){$('joinName').focus();setRoomStatus('اسم الطالب مطلوب للانضمام');return}
+  if(!roomId){$('roomCodeInput').focus();setRoomStatus('كود الغرفة مطلوب للانضمام');return}
   isHost=false;resultsRevealed=false;setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer();setupPeerEvents();
   peer.on('open',()=>{hostConn=peer.connect(roomId,{reliable:true});hostConn.on('open',()=>{hostConn.send({type:'join',studentId:peer.id,studentName});setRoomStatus('جارٍ الانضمام إلى الغرفة...')});hostConn.on('data',msg=>{
     if(msg.type==='state')receiveRoomState(msg);
