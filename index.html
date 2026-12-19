@@ -106,7 +106,7 @@ button:disabled{opacity:.62;cursor:wait;filter:none;transform:none}
 <section class="resource-admin" aria-labelledby="resourceAdminTitle"><h3 id="resourceAdminTitle">إدارة الملخصات والملفات</h3><p class="editor-note">ارفع الملف مجانًا على Google Drive أو خدمة مشاركة ملفات، واجعل الرابط متاحًا للطلاب، ثم أضف عنوانه ورابط المشاركة هنا. الموقع يحفظ الرابط ولا يرفع الملف إلى استضافة مدفوعة.</p><div class="resource-form"><label>عنوان الملف<input id="resourceTitleInput" maxlength="100" placeholder="مثال: ملخص الفصل الأول"></label><label>رابط المشاركة https://<input id="resourceUrlInput" type="url" placeholder="https://drive.google.com/..."></label><label>وصف مختصر (اختياري)<input id="resourceDescInput" maxlength="240" placeholder="مثال: مراجعة سريعة قبل الاختبار"></label><button class="btn alt" id="addResource" type="button">إضافة إلى القائمة</button></div><div id="resourceEditorList" class="resource-editor-list"></div><button class="btn" id="saveResources" type="button">حفظ الملخصات</button></section></div></section>
 </section>
 <section id="quiz" class="hide">
-<div class="top"><button class="btn alt top-toggle icon-button" id="toggleTop" type="button" aria-expanded="true" aria-label="طي الشريط" title="طي الشريط"></button><button class="btn icon-button" id="back" type="button" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"></button><button class="btn alt hide icon-button" id="toggleMic" type="button" aria-label="تشغيل الميكروفون" title="تشغيل الميكروفون" aria-pressed="false"></button><button class="btn alt hide icon-button" id="toggleSpeaker" type="button" aria-label="تشغيل الصوت عندي" title="تشغيل الصوت عندي" aria-pressed="false"></button><button class="btn alt hide icon-button" id="toggleAllMics" type="button" aria-label="كتم الطلاب جميعًا" title="كتم الطلاب جميعًا" aria-pressed="false"></button><div class="t" id="qt"></div><select id="chapterSelect" class="room-chapter-select hide" aria-label="اختر فصلًا من الفصول المحددة"></select><span class="tot" id="tot"></span><button class="btn icon-button" id="rst" type="button" aria-label="إعادة وخلط الأسئلة" title="إعادة وخلط الأسئلة"></button><button class="btn hide" id="prevChapter">الفصل السابق</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom">إنهاء وإظهار النتائج</button><div class="room-top-data hide" id="roomTopData"><div class="room-top-meta"><span id="roomStatusTop" class="roomstatus">غير متصل بغرفة</span><span id="roomCodeView" class="roomcode hide" aria-live="polite"></span><button class="btn alt hide" id="copyRoomCode" type="button">نسخ كود الانضمام</button></div><div id="roomRoster" class="room-roster" aria-live="polite"></div></div></div>
+<div class="top"><button class="btn alt top-toggle icon-button" id="toggleTop" type="button" aria-expanded="true" aria-label="طي الشريط" title="طي الشريط"></button><button class="btn icon-button" id="back" type="button" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"></button><button class="btn alt hide icon-button" id="toggleMic" type="button" aria-label="تشغيل الميكروفون" title="تشغيل الميكروفون" aria-pressed="false"></button><button class="btn alt hide icon-button" id="toggleSpeaker" type="button" aria-label="تشغيل الصوت عندي" title="تشغيل الصوت عندي" aria-pressed="false"></button><button class="btn alt hide icon-button" id="toggleAllMics" type="button" aria-label="كتم الطلاب جميعًا" title="كتم الطلاب جميعًا" aria-pressed="false"></button><div class="t" id="qt"></div><select id="chapterSelect" class="room-chapter-select hide" aria-label="اختر فصلًا من الفصول المحددة"></select><span class="tot" id="tot"></span><button class="btn icon-button" id="rst" type="button" aria-label="إعادة وخلط الأسئلة" title="إعادة وخلط الأسئلة"></button><button class="btn hide" id="prevChapter">الفصل السابق</button><button class="btn hide" id="nextChapter">الفصل التالي</button><button class="btn hide" id="finishRoom" type="button">إظهار النتائج</button><div class="room-top-data hide" id="roomTopData"><div class="room-top-meta"><span id="roomStatusTop" class="roomstatus">غير متصل بغرفة</span><span id="roomCodeView" class="roomcode hide" aria-live="polite"></span><button class="btn alt hide" id="copyRoomCode" type="button">نسخ كود الانضمام</button></div><div id="roomRoster" class="room-roster" aria-live="polite"></div></div></div>
 <div class="jump"><button class="btn" data-j="t">غير مجاب · صح/خطأ</button><button class="btn" data-j="m">غير مجاب · اختيار</button></div>
 <div class="shared" id="sharedBox"><div class="shared-head"><div><span class="eyebrow">ملخص مباشر</span><h3>متابعة إجابات الطلاب</h3></div><span id="roomProgress" class="room-progress">لا توجد إجابات بعد</span></div><div id="sharedAnswers"><div class="empty-shared">ستظهر هنا إجابات الطلاب وملخص تقدم كل طالب.</div></div></div>
 <div class="cols">
@@ -122,7 +122,7 @@ let cur=-1,S={};
 // بيانات الغرفة الجماعية
 let peer=null, hostConn=null, isHost=false, roomId='', studentId='', studentName='', sharedStudents={};
 let localMicStream=null, localMicOn=false, audioAllMuted=false, speakerOn=false;
-const voiceCalls=Object.create(null), remoteAudioElements=Object.create(null);
+const voiceCalls=Object.create(null), remoteAudioElements=Object.create(null), remoteAudioNodes=Object.create(null);let roomAudioContext=null;
 function roomStorageKey(kind,code){return 'ekhtabr-nafsak:'+kind+':'+String(code||'').trim().toUpperCase()}
 function stableStudentId(code){
   const key=roomStorageKey('student',code),token=()=> 'student-'+(window.crypto?.randomUUID?window.crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
@@ -297,7 +297,7 @@ function showResults(){
     T.forEach((q,k)=>{if(S['t'+k]!==undefined){const el=$('t'+k);fin(el,S['t'+k]==q[1],S['t'+k]==q[1]?'إجابة صحيحة.':'الإجابة الصحيحة: '+(q[1]?'صح.':'خطأ. '+q[2]))}});
     M.forEach((q,k)=>{if(S['m'+k]!==undefined){const el=$('m'+k);fin(el,S['m'+k]==q[2],S['m'+k]==q[2]?'إجابة صحيحة.':'الإجابة الصحيحة: '+(q[3]||q[1][q[2]]))}});
   }
-  sc();
+  sc();if(peer)updateHostButtons();
 }
 function setRoomConfigFromForm(){
   const picks=[...document.querySelectorAll('.chapterPick:checked')].map(x=>Number(x.value));
@@ -311,7 +311,7 @@ function updateHostButtons(){
   picker.classList.toggle('hide',!(isHost&&peer&&chapters.length>1));
   $('prevChapter').classList.toggle('hide',!(isHost&&peer&&chapterPos>0));
   $('nextChapter').classList.toggle('hide',!(isHost&&peer&&chapters.length>chapterPos+1));
-  $('finishRoom').classList.toggle('hide',!(isHost&&peer));
+  $('finishRoom').classList.toggle('hide',!(isHost&&peer&&roomConfig.mode==='hidden'&&!resultsRevealed));
   $('rst').classList.toggle('hide',!!peer&&!isHost);
   setIconButton($('rst'),'resetShuffle',peer?'إعادة وخلط أسئلة الغرفة':'إعادة وخلط الأسئلة');
   $('roomTopData').classList.toggle('hide',!(peer&&cur>=0));
@@ -344,10 +344,13 @@ function updateAudioControls(){
 }
 function studentForPeer(peerId){return Object.entries(sharedStudents||{}).find(([,st])=>String(st.peerId||'')===String(peerId))||null}
 function remoteAudioBlocked(peerId){const item=studentForPeer(peerId);if(!item)return false;const st=item[1];return !st.isAdmin&&(audioAllMuted||!!st.audioMutedByHost)}
-function refreshRemoteAudio(){Object.entries(remoteAudioElements).forEach(([peerId,el])=>{el.muted=!speakerOn||remoteAudioBlocked(peerId)})}
+function refreshRemoteAudio(){Object.entries(remoteAudioElements).forEach(([peerId,el])=>{const audible=speakerOn&&!remoteAudioBlocked(peerId),node=remoteAudioNodes[peerId];if(node?.gain)node.gain.gain.value=audible?1:0;el.muted=node?true:!audible})}
 function attachRemoteAudio(peerId,stream){
   let el=remoteAudioElements[peerId];if(!el){el=document.createElement('audio');el.autoplay=true;el.playsInline=true;el.dataset.peerId=peerId;$('audioDock').appendChild(el);remoteAudioElements[peerId]=el}
-  el.srcObject=stream;refreshRemoteAudio();if(speakerOn)el.play().catch(()=>{speakerOn=false;updateAudioControls();setRoomStatus('اضغط زر السماعة للسماح بتشغيل الصوت على هذا الجهاز.')});
+  if(remoteAudioNodes[peerId]){try{remoteAudioNodes[peerId].source.disconnect();remoteAudioNodes[peerId].gain.disconnect()}catch(e){}delete remoteAudioNodes[peerId]}
+  el.srcObject=stream;
+  if(roomAudioContext){try{const source=roomAudioContext.createMediaStreamSource(stream),gain=roomAudioContext.createGain();source.connect(gain);gain.connect(roomAudioContext.destination);remoteAudioNodes[peerId]={source,gain};el.muted=true;roomAudioContext.resume().catch(()=>{});refreshRemoteAudio();return}catch(e){}}
+  refreshRemoteAudio();if(speakerOn)el.play().catch(()=>{setRoomStatus('تعذر تشغيل الصوت تلقائيًا؛ تحقق من إعدادات الصوت في الجهاز.')});
 }
 function canInitiateAudio(peerId,remoteReady){return localAudioAvailable()&&(!remoteReady||ownPeerId().localeCompare(String(peerId))<0)}
 function watchVoiceCall(call,peerId,initiated,remoteReady=false){
@@ -373,6 +376,14 @@ function publishAudioAvailability(){
   else if(hostConn?.open)hostConn.send({type:'audioReady',available,peerId:ownPeerId()});
   syncVoicePeers();
 }
+function prepareRoomAudio(){
+  speakerOn=true;const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(AudioCtx){try{if(!roomAudioContext)roomAudioContext=new AudioCtx();roomAudioContext.resume().catch(()=>{})}catch(e){roomAudioContext=null}}
+  updateAudioControls();refreshRemoteAudio();
+  if(localAudioAvailable()){setLocalTrackEnabled(false);localMicOn=false;publishAudioAvailability();return}
+  if(!navigator.mediaDevices?.getUserMedia){setRoomStatus('سيبدأ استقبال الصوت تلقائيًا؛ هذا المتصفح لا يتيح إذن الميكروفون لتجهيز الاتصال.');return}
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(stream=>{localMicStream=stream;localMicOn=false;stream.getAudioTracks().forEach(track=>track.enabled=false);publishAudioAvailability();updateAudioControls();setRoomStatus('تم تفعيل استقبال الصوت؛ الميكروفون مكتوم. لتتحدث شغّله من أيقونة الميكروفون.')}).catch(()=>{localMicOn=false;setRoomStatus('سيحاول الموقع تشغيل صوت المشاركين تلقائيًا؛ لم يُمنح إذن الميكروفون، وسيظل الميكروفون مغلقًا.')});
+}
 async function toggleMic(){
   if(!peer)return;
   if(!localMicAllowed()){setRoomStatus('الميكروفون مغلق من المسؤول؛ اطلب السماح به.');updateAudioControls();return}
@@ -390,7 +401,7 @@ function setStudentAudioMuted(id,muted){
   sendToAll(roomSnapshot());refreshRemoteAudio();renderRoster();setRoomStatus(muted?'تم كتم ميكروفون الطالب.':'تم السماح للطالب بتشغيل ميكروفونه؛ يحتاج أن يفعّله من جهازه.');
 }
 function toggleAllStudentMics(){if(!isHost||!peer)return;audioAllMuted=!audioAllMuted;sendToAll(roomSnapshot());refreshRemoteAudio();renderRoster();updateAudioControls();setRoomStatus(audioAllMuted?'تم كتم ميكروفونات الطلاب.':'يمكن للطلاب تشغيل ميكروفوناتهم من أجهزتهم.')}
-function unlockRoomAudio(){speakerOn=!speakerOn;updateAudioControls();refreshRemoteAudio();if(speakerOn)Object.values(remoteAudioElements).forEach(el=>el.play().catch(()=>{speakerOn=false;updateAudioControls();setRoomStatus('لم يسمح المتصفح بتشغيل الصوت؛ جرّب زر السماعة مرة أخرى.')}))}
+function unlockRoomAudio(){speakerOn=!speakerOn;updateAudioControls();refreshRemoteAudio();if(speakerOn){roomAudioContext?.resume().catch(()=>{});Object.entries(remoteAudioElements).forEach(([id,el])=>{if(!remoteAudioNodes[id])el.play().catch(()=>setRoomStatus('تعذر تشغيل الصوت؛ جرّب السماعة مرة أخرى.'))})}}
 function handleIncomingAudioCall(call){
   const pid=String(call.peer||'');if(!pid)return;
   const found=studentForPeer(pid),remoteReady=call.metadata?.audioReady===true||(found?!!found[1].audioReady:false);
@@ -401,9 +412,10 @@ function handleIncomingAudioCall(call){
   try{call.answer(localAudioAvailable()?localMicStream:undefined)}catch(e){setRoomStatus('تعذر استقبال الصوت من أحد المشاركين.')}
 }
 function cleanupRoomAudio(){
+  Object.values(remoteAudioNodes).forEach(n=>{try{n.source.disconnect();n.gain.disconnect()}catch(e){}});Object.keys(remoteAudioNodes).forEach(k=>delete remoteAudioNodes[k]);
   Object.values(voiceCalls).forEach(v=>{try{v.call.close()}catch(e){}});Object.keys(voiceCalls).forEach(k=>delete voiceCalls[k]);
   Object.values(remoteAudioElements).forEach(el=>{try{el.pause();el.srcObject=null;el.remove()}catch(e){}});Object.keys(remoteAudioElements).forEach(k=>delete remoteAudioElements[k]);
-  if(localMicStream){localMicStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}})}localMicStream=null;localMicOn=false;audioAllMuted=false;speakerOn=false;updateAudioControls();
+  if(localMicStream){localMicStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}})}localMicStream=null;localMicOn=false;audioAllMuted=false;speakerOn=false;if(roomAudioContext){try{roomAudioContext.close()}catch(e){}roomAudioContext=null}updateAudioControls();
 }
 function leaveRoom(){
   const wasHost=isHost,closingPeer=peer,closingHostConn=hostConn,connections=Object.values(window.roomConnections||{});
@@ -422,7 +434,7 @@ function setupPeerEvents(){
     studentId=isHost?id:stableStudentId(roomId);updateStudent(studentId,studentName);sharedStudents[studentId].peerId=id;
     setRoomStatus(isHost?'الغرفة مفتوحة ويمكن للطلاب الانضمام.':'تم الاتصال بالغرفة.');
     if(isHost&&cur<0){chapterPos=0;go(roomConfig.chapters[0],true)}
-    renderShared();updateHostButtons();syncVoicePeers();
+    renderShared();updateHostButtons();if(localAudioAvailable())publishAudioAvailability();else syncVoicePeers();
   });
   peer.on('call',handleIncomingAudioCall);
   peer.on('connection',conn=>{
@@ -468,14 +480,14 @@ $('createRoom').onclick=()=>{
   studentName=$('hostName').value.trim();
   if(!studentName){$('hostName').focus();setRoomStatus('اسم المسؤول مطلوب لإنشاء الغرفة');return}
   if(!setRoomConfigFromForm())return;
-  roomId=makeRoomId();isHost=true;resultsRevealed=false;lockedAnswers={};roomQuestionOrders={};resetVersion=0;sharedStudents={};window.roomConnections={};setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer(roomId);showRoomCode(roomId);setupPeerEvents()}).catch(e=>setRoomStatus(e.message));
+  prepareRoomAudio();roomId=makeRoomId();isHost=true;resultsRevealed=false;lockedAnswers={};roomQuestionOrders={};resetVersion=0;sharedStudents={};window.roomConnections={};setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer(roomId);showRoomCode(roomId);setupPeerEvents()}).catch(e=>setRoomStatus(e.message));
 };
 $('joinRoom').onclick=()=>{
   studentName=$('joinName').value.trim();roomId=$('roomCodeInput').value.trim().toUpperCase();
   if(!studentName){$('joinName').focus();setRoomStatus('اسم الطالب مطلوب للانضمام');return}
   if(!roomId){$('roomCodeInput').focus();setRoomStatus('كود الغرفة مطلوب للانضمام');return}
-  isHost=false;resultsRevealed=false;setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer();setupPeerEvents();
-  peer.on('open',()=>{hostConn=peer.connect(roomId,{reliable:true});hostConn.on('open',()=>{studentId=stableStudentId(roomId);hostConn.studentId=studentId;rememberRoomName(roomId,studentName);hostConn.send({type:'join',studentId,studentName});setRoomStatus('جارٍ الانضمام إلى الغرفة...')});hostConn.on('data',msg=>{
+  prepareRoomAudio();isHost=false;resultsRevealed=false;setRoomStatus('جارٍ تجهيز الاتصال...');loadPeer().then(()=>{peer=new Peer();setupPeerEvents();
+  peer.on('open',()=>{hostConn=peer.connect(roomId,{reliable:true});hostConn.on('open',()=>{studentId=stableStudentId(roomId);hostConn.studentId=studentId;rememberRoomName(roomId,studentName);hostConn.send({type:'join',studentId,studentName});if(localAudioAvailable())publishAudioAvailability();setRoomStatus('جارٍ الانضمام إلى الغرفة...')});hostConn.on('data',msg=>{
     if(msg.type==='roomFull'){setRoomStatus('الغرفة مكتملة (الحد الأقصى 15 مشاركًا).');leaveRoom();home();return}
     if(msg.type==='audioPolicy'){if(sharedStudents[studentId])sharedStudents[studentId].audioMutedByHost=!!msg.muted;if(msg.muted){localMicOn=false;setLocalTrackEnabled(false)}updateAudioControls();refreshRemoteAudio();setRoomStatus(msg.muted?'أغلق المسؤول ميكروفونك.':'تم السماح بتشغيل الميكروفون؛ فعّله من الزر عند الحاجة.');return}
     if(msg.type==='state'){receiveRoomState(msg);if(cur>=0)setRoomStatus('تم الاتصال بالغرفة.')}
@@ -531,7 +543,7 @@ function resetQuiz(){
 $('rst').onclick=resetQuiz;
 function jumpToNextUnanswered(type){if(cur<0)return;const list=type==='t'?C[cur][2]:C[cur][3],section=$(type==='t'?'p1':'p2');let k=list.findIndex((_,i)=>peer? !lockedAnswers[answerKey(type,i)] : S[answerKey(type,i)]===undefined);const target=k>=0?$(type==='t'?'t'+k:'m'+k):section;target?.scrollIntoView({behavior:'smooth',block:k>=0?'center':'start'});if(k>=0)setTimeout(()=>$(type==='t'?'t'+k:'m'+k)?.querySelector('.o:not(:disabled)')?.focus({preventScroll:true}),250)}
 document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>jumpToNextUnanswered(b.dataset.j));
-$('finishRoom').onclick=()=>{if(isHost)showResults()};
+$('finishRoom').onclick=()=>{if(isHost&&peer&&roomConfig.mode==='hidden'&&!resultsRevealed&&confirm('سيتم إظهار إجابات وتصحيح ونتائج جميع الطلاب. هل تريد المتابعة؟'))showResults()};
 function switchRoomChapter(pos){if(!isHost||!peer||pos<0||pos>=roomConfig.chapters.length)return;chapterPos=pos;resultsRevealed=false;go(roomConfig.chapters[chapterPos])}
 $('prevChapter').onclick=()=>switchRoomChapter(chapterPos-1);
 $('nextChapter').onclick=()=>switchRoomChapter(chapterPos+1);
