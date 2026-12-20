@@ -461,7 +461,7 @@ function selectRoomPanel(mode){
   $('chooseJoin').classList.toggle('active',shouldOpen&&!creating);
   $('chooseCreate').setAttribute('aria-expanded',String(shouldOpen&&creating));
   $('chooseJoin').setAttribute('aria-expanded',String(shouldOpen&&!creating));
-  if(shouldOpen){if(creating)$('hostName').focus({preventScroll:true});else $('joinName').focus({preventScroll:true});}
+  if(shouldOpen){$(creating?'hostName':'joinName').scrollIntoView({behavior:'instant',block:'center'});}
 }
 $('toggleMic').onclick=toggleMic;$('toggleSpeaker').onclick=unlockRoomAudio;$('toggleAllMics').onclick=toggleAllStudentMics;
 $('chooseCreate').onclick=()=>selectRoomPanel('create');
