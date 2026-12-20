@@ -66,11 +66,11 @@ button:disabled{opacity:.62;cursor:wait;filter:none;transform:none}
 @media(max-width:520px){.top{gap:5px}.top .icon-button{width:38px;min-width:38px;height:38px;padding:6px}.top .btn:not(.icon-button){padding:6px 8px;font-size:.79rem;min-height:38px}.top .room-chapter-select{max-width:120px}.top .t{font-size:.95rem}}
 
 /* Direction-aware floating page navigation */
-.scroll-direction-button{position:fixed;z-index:30;width:48px;min-width:48px;height:48px;min-height:48px;padding:10px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 7px 20px rgba(0,0,0,.2);touch-action:manipulation}
-.scroll-direction-button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.scroll-direction-button{position:fixed;z-index:30;width:32px;min-width:32px;height:32px;min-height:32px;padding:6px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(0,0,0,.2);touch-action:manipulation}
+.scroll-direction-button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .scroll-direction-button.scroll-to-top{top:calc(env(safe-area-inset-top,0px) + 14px);left:calc(env(safe-area-inset-left,0px) + 14px)}
 .scroll-direction-button.scroll-to-bottom{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:calc(env(safe-area-inset-left,0px) + 14px)}
-@media(max-width:520px){.scroll-direction-button{width:44px;min-width:44px;height:44px;min-height:44px;left:calc(env(safe-area-inset-left,0px) + 10px)}}
+@media(max-width:520px){.scroll-direction-button{width:30px;min-width:30px;height:30px;min-height:30px;padding:5px;left:calc(env(safe-area-inset-left,0px) + 10px)}}
 </style>
 </head><body>
 <div class="wrap">
@@ -603,8 +603,10 @@ renderChapterPicks();setIconButton($('back'),'home','الصفحة الرئيسي
 function createScrollDirectionButton(id,placement,label,path){const button=document.createElement('button');button.type='button';button.id=id;button.className=`btn scroll-direction-button scroll-to-${placement} hide`;button.setAttribute('aria-label',label);button.setAttribute('title',label);button.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}"></path></svg>`;document.body.appendChild(button);return button}
 const scrollToTopButton=createScrollDirectionButton('scrollToTop','top','الانتقال إلى أعلى الصفحة','M12 19V5 M5 12l7-7 7 7');
 const scrollToBottomButton=createScrollDirectionButton('scrollToBottom','bottom','الانتقال إلى أسفل الصفحة','M12 5v14 M19 12l-7 7-7-7');
-function updateScrollDirectionButtons(direction){const y=window.scrollY||document.documentElement.scrollTop||0,max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight),atTop=y<=72,atBottom=y>=max-72;if(atTop){scrollToTopButton.classList.add('hide');scrollToBottomButton.classList.add('hide');return}if(atBottom){scrollToTopButton.classList.remove('hide');scrollToBottomButton.classList.add('hide');return}if(direction>0){scrollToTopButton.classList.remove('hide');scrollToBottomButton.classList.add('hide')}else if(direction<0){scrollToTopButton.classList.add('hide');scrollToBottomButton.classList.remove('hide')}}
+function hideScrollDirectionButtons(){scrollToTopButton.classList.add('hide');scrollToBottomButton.classList.add('hide')}
+function updateScrollDirectionButtons(direction){const quiz=document.getElementById('quiz');if(!quiz||quiz.classList.contains('hide')){hideScrollDirectionButtons();return}const y=window.scrollY||document.documentElement.scrollTop||0,max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight),atTop=y<=72,atBottom=y>=max-72;if(atTop){hideScrollDirectionButtons();return}if(atBottom){scrollToTopButton.classList.remove('hide');scrollToBottomButton.classList.add('hide');return}if(direction>0){scrollToTopButton.classList.add('hide');scrollToBottomButton.classList.remove('hide')}else if(direction<0){scrollToTopButton.classList.remove('hide');scrollToBottomButton.classList.add('hide')}}
 let lastScrollPosition=window.scrollY||document.documentElement.scrollTop||0;
+const scrollQuizViewObserver=new MutationObserver(()=>updateScrollDirectionButtons(0));scrollQuizViewObserver.observe(document.getElementById('quiz'),{attributes:true,attributeFilter:['class']});
 addEventListener('scroll',()=>{const y=window.scrollY||document.documentElement.scrollTop||0,delta=y-lastScrollPosition;if(Math.abs(delta)<2)return;lastScrollPosition=y;updateScrollDirectionButtons(delta)},{passive:true});
 scrollToTopButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 scrollToBottomButton.addEventListener('click',()=>window.scrollTo({top:Math.max(0,document.documentElement.scrollHeight-window.innerHeight),behavior:'smooth'}));
